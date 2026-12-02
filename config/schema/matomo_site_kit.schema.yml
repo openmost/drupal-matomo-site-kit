@@ -73,9 +73,9 @@ matomo_site_kit.settings:
     contact_links:
       type: boolean
       label: 'Track clicks on email and phone links'
-    not_found:
+    error_pages:
       type: boolean
-      label: 'Track missing pages as errors'
+      label: 'Track missing and forbidden pages as errors'
     message_types:
       type: sequence
       label: 'Types of the Drupal messages to track'

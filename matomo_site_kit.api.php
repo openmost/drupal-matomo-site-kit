@@ -80,3 +80,28 @@ function hook_matomo_site_kit_user_data_alter(array &$user_data, UserInterface $
     $user_data['sha256_phone_number'] = hash('sha256', $phone);
   }
 }
+
+/**
+ * Tells Matomo which product or product category the page shows.
+ *
+ * Used by the classic tracking code and the tracking from the server. The
+ * Matomo Site Kit Commerce module implements it for Drupal Commerce.
+ *
+ * @param array $view
+ *   The sku, name, categories and price of a product, or only the categories on
+ *   the page of a category. Empty on other pages.
+ * @param \Drupal\Core\Cache\CacheableMetadata $cacheability
+ *   Add the cache tags and contexts of every value added.
+ */
+function hook_matomo_site_kit_ecommerce_view_alter(array &$view, CacheableMetadata $cacheability): void {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof NodeInterface && $node->bundle() === 'book') {
+    $view = [
+      'sku' => $node->get('field_isbn')->value,
+      'name' => $node->label(),
+      'categories' => ['Books'],
+      'price' => (float) $node->get('field_price')->value,
+    ];
+    $cacheability->addCacheableDependency($node);
+  }
+}

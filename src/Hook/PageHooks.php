@@ -113,10 +113,10 @@ class PageHooks {
     $error_status = $this->errorStatus();
     $data = $this->pageData->collect($error_status, $cacheability);
     $data_layer = $this->settings->dataLayerName();
-    $not_found = $error_status === 404 && $this->settings->get('not_found');
+    $error = in_array($error_status, [403, 404], TRUE) && $this->settings->get('error_pages') ? $error_status : NULL;
 
     if ($tag_manager) {
-      $js = $this->snippetBuilder->tagManager($this->dataLayerPushes($data['context']), $data_layer, $user_tracked ? $this->settings->scriptUrl() : NULL, $not_found ? 'error_404' : NULL);
+      $js = $this->snippetBuilder->tagManager($this->dataLayerPushes($data['context']), $data_layer, $user_tracked ? $this->settings->scriptUrl() : NULL, $error ? "error_$error" : NULL);
     }
     else {
       $js = $this->snippetBuilder->classic($this->settings->scriptUrl(), $this->settings->trackerUrl(), $this->settings->siteId(), [
@@ -125,9 +125,10 @@ class PageHooks {
         'domains' => $this->settings->get('domains'),
         'heartbeat' => $this->settings->get('heartbeat'),
         'dimensions' => $this->pageData->customDimensions($data['context']),
+        'ecommerce_view' => $error_status ? [] : $this->pageData->ecommerceView($cacheability),
         'custom_code' => $this->settings->get('custom_code'),
         'page_view' => $data['search'] === NULL,
-        'not_found' => $not_found,
+        'error' => $error,
       ]);
     }
 

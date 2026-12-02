@@ -67,17 +67,25 @@ class PageDescriptionSubscriber implements EventSubscriberInterface {
     $cacheability = new CacheableMetadata();
     $status = $response->getStatusCode();
     $data = $this->pageData->collect($status >= 400 ? $status : NULL, $cacheability);
-    $response->addCacheableDependency($cacheability);
 
     $parameters = ['uid' => $this->pageData->userId()];
     foreach ($this->pageData->customDimensions($data['context']) as $id => $value) {
       $parameters['dimension' . $id] = $value;
+    }
+    if ($view = $status >= 400 ? [] : $this->pageData->ecommerceView($cacheability)) {
+      $parameters += [
+        '_pks' => $view['sku'] ?? NULL,
+        '_pkn' => $view['name'] ?? NULL,
+        '_pkc' => empty($view['categories']) ? NULL : Json::encode($view['categories']),
+        '_pkp' => $view['price'] ?? NULL,
+      ];
     }
     if ($data['search'] !== NULL) {
       $parameters['search'] = $data['search'];
       $parameters['search_cat'] = $this->pageData->searchCategory();
       $parameters['search_count'] = $response->getAttachments()['drupalSettings']['matomoSiteKit']['searchCount'] ?? NULL;
     }
+    $response->addCacheableDependency($cacheability);
     return array_filter($parameters, static fn (mixed $value): bool => $value !== NULL);
   }
 

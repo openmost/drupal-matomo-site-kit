@@ -152,7 +152,7 @@ class SettingsForm extends ConfigFormBase {
     $form['connection']['site_id'] = [
       '#type' => 'number',
       '#title' => $this->t('Site ID'),
-      '#description' => $this->t('In Matomo: Administration, Websites, Manage.'),
+      '#description' => $this->t('In Matomo: Administration > Websites > Manage.'),
       '#min' => 1,
       '#states' => ['visible' => $classic_or_server, 'required' => $classic_or_server],
       '#config_target' => $this->target('site_id', [self::class, 'zeroToNull'], [self::class, 'toInteger']),
@@ -326,15 +326,15 @@ class SettingsForm extends ConfigFormBase {
       '#states' => ['visible' => $not_server],
       '#config_target' => 'matomo_site_kit.settings:contact_links',
     ];
-    $form['features']['not_found'] = [
+    $form['features']['error_pages'] = [
       '#type' => 'checkbox',
-      '#title' => $this->t('404 pages'),
+      '#title' => $this->t('403 and 404 pages'),
       '#description' => $this->describe(
-        $this->t('One event per missing page. Without Tag Manager, the page title also holds the missing address and the page that links to it.'),
+        $this->t('One event per missing page, and per page that the visitor may not see. Without Tag Manager, the page title also holds its address and the page that links to it.'),
         ['event' => 'error_404'],
         ['Error', 'Error 404', 'error_404'],
       ),
-      '#config_target' => 'matomo_site_kit.settings:not_found',
+      '#config_target' => 'matomo_site_kit.settings:error_pages',
     ];
     $form['features']['message_types'] = [
       '#type' => 'checkboxes',
@@ -709,7 +709,7 @@ class SettingsForm extends ConfigFormBase {
         'account_events' => $this->t('Accounts'),
         'form_events' => $this->t('Webforms and contact forms'),
         'contact_links' => $this->t('Contact links'),
-        'not_found' => $this->t('404 pages'),
+        'error_pages' => $this->t('403 and 404 pages'),
         'message_types' => $this->t('Messages'),
         'ai_chatbots' => $this->t('AI chatbots'),
         'heartbeat_enabled' => $this->t('Heartbeat timer'),

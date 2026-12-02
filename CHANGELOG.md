@@ -14,8 +14,11 @@ All notable changes to this module are listed here. The format follows
 - A dataLayer filled by Drupal: type of page, content, taxonomy terms, dates,
   language, login status and environment, in `_mtm` or `dataLayer`.
 - Events for searches, logins, logouts, registrations, webforms, contact forms,
-  email and phone links, missing pages and Drupal messages.
+  email and phone links, 403 and 404 pages and Drupal messages.
 - Custom dimensions filled from the page, the content and the user.
+- Matomo Site Kit Commerce, a submodule for Drupal Commerce: ecommerce events of
+  Google Analytics 4 in the dataLayer, ecommerce reports of Matomo, and carts
+  and orders sent from the server next to the browser.
 - Pages read by AI chatbots, for the reports of Matomo 5.7 and later.
 - Reports in the administration, a Statistics tab on each content and a block
   with the key figures.

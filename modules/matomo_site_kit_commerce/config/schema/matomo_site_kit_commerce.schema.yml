@@ -1,0 +1,9 @@
+matomo_site_kit_commerce.settings:
+  type: config_object
+  label: 'Matomo Site Kit Commerce settings'
+  constraints:
+    FullyValidatable: ~
+  mapping:
+    server:
+      type: boolean
+      label: 'Send carts and orders from the server'

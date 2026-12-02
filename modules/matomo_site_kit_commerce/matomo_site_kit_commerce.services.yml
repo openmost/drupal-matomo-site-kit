@@ -1,0 +1,59 @@
+services:
+  Drupal\matomo_site_kit_commerce\ItemBuilder:
+    arguments:
+      - '@entity.repository'
+      - '@entity_type.manager'
+      - '@entity_field.manager'
+      - '@module_handler'
+      - '@commerce_order.price_calculator'
+      - '@commerce_store.current_store'
+      - '@current_user'
+
+  Drupal\matomo_site_kit_commerce\OrderEvents:
+    arguments:
+      - '@Drupal\matomo_site_kit_commerce\ItemBuilder'
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@entity_type.manager'
+      - '@commerce_checkout.checkout_order_manager'
+      - '@keyvalue.expirable'
+      - '@datetime.time'
+
+  Drupal\matomo_site_kit_commerce\ServerOrders:
+    arguments:
+      - '@config.factory'
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@Drupal\matomo_site_kit\MatomoConnection'
+      - '@Drupal\matomo_site_kit\ConsentServices'
+      - !service_closure '@Drupal\matomo_site_kit\ServerTracker'
+
+  Drupal\matomo_site_kit_commerce\EventFormatter:
+    arguments: ['@Drupal\matomo_site_kit\TrackingSettings']
+
+  Drupal\matomo_site_kit_commerce\Hook\CommerceHooks:
+    arguments:
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@Drupal\matomo_site_kit\TrackingPolicy'
+      - '@Drupal\matomo_site_kit_commerce\ItemBuilder'
+      - '@Drupal\matomo_site_kit_commerce\EventFormatter'
+      - '@entity_type.manager'
+      - '@entity.repository'
+      - '@current_route_match'
+      - '@current_user'
+      - '@Drupal\matomo_site_kit\MatomoConnection'
+
+  matomo_site_kit_commerce.subscriber:
+    class: Drupal\matomo_site_kit_commerce\EventSubscriber\CommerceSubscriber
+    arguments:
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@Drupal\matomo_site_kit\TrackingPolicy'
+      - '@Drupal\matomo_site_kit_commerce\ItemBuilder'
+      - '@Drupal\matomo_site_kit_commerce\OrderEvents'
+      - '@Drupal\matomo_site_kit_commerce\EventFormatter'
+      - '@Drupal\matomo_site_kit_commerce\ServerOrders'
+      - '@commerce_cart.cart_provider'
+      - '@current_route_match'
+      - '@current_user'
+      - '@request_stack'
+      - !service_closure '@Drupal\matomo_site_kit\ServerTracker'
+    tags:
+      - { name: event_subscriber }

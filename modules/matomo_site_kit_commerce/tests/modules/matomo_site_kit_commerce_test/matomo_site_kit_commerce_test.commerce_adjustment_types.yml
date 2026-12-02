@@ -1,0 +1,4 @@
+shipping:
+  label: 'Shipping'
+  singular_label: 'shipping'
+  plural_label: 'shipping'

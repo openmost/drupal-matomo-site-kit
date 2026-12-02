@@ -14,7 +14,7 @@ site_search_target: tracker
 account_events: true
 form_events: true
 contact_links: true
-not_found: true
+error_pages: true
 message_types: {}
 ai_chatbots: true
 consent_mode: none

@@ -102,18 +102,18 @@ class ServerTracker {
    *   Tracking API parameters that depend on the page.
    */
   public function trackVisit(Request $request, string $title, int $status, array $parameters): void {
-    if (!$this->accepts($request)) {
+    if (!$this->settings->usesServer() || !$this->accepts($request)) {
       return;
     }
 
-    $not_found = $status === 404 && $this->settings->get('not_found');
-    if ($not_found) {
-      // The title Matomo recommends, to list the missing pages and their links.
-      $title = '404/URL = ' . rawurlencode($request->getRequestUri()) . '/From = ' . rawurlencode((string) $request->headers->get('Referer'));
+    $error = in_array($status, [403, 404], TRUE) && $this->settings->get('error_pages');
+    if ($error) {
+      // The title Matomo recommends, to list the errors and their links.
+      $title = $status . '/URL = ' . rawurlencode($request->getRequestUri()) . '/From = ' . rawurlencode((string) $request->headers->get('Referer'));
     }
     $this->send($request, $parameters + ['action_name' => $title] + $this->visitor($request));
-    if ($not_found) {
-      $this->send($request, $this->event('Error', 'Error 404', 'error_404') + array_intersect_key($parameters, ['uid' => TRUE]) + $this->visitor($request));
+    if ($error) {
+      $this->send($request, $this->event('Error', "Error $status", "error_$status") + array_intersect_key($parameters, ['uid' => TRUE]) + $this->visitor($request));
     }
   }
 
@@ -130,6 +130,23 @@ class ServerTracker {
    *   Name of the event.
    */
   public function trackEvent(Request $request, string $category, string $action, string $name): void {
+    if ($this->settings->usesServer()) {
+      $this->trackAction($request, $this->event($category, $action, $name));
+    }
+  }
+
+  /**
+   * Records something that the visitor has just done, other than an event.
+   *
+   * This also works next to the tracking of the browser. The request then joins
+   * the visit of its cookie.
+   *
+   * @param \Symfony\Component\HttpFoundation\Request $request
+   *   The request of the visitor.
+   * @param array $parameters
+   *   Parameters of the Matomo tracking API.
+   */
+  public function trackAction(Request $request, array $parameters): void {
     if (!self::isVisitor($request) || !$this->accepts($request)) {
       return;
     }
@@ -138,7 +155,22 @@ class ServerTracker {
     $this->send($request, [
       'url' => $request->getSchemeAndHttpHost() . $request->getBasePath() . $path,
       'urlref' => '',
-    ] + $this->event($category, $action, $name) + $this->visitor($request));
+    ] + $parameters + $this->visitor($request) + array_filter(['cid' => $this->settings->usesServer() ? '' : $this->visitorId($request)]));
+  }
+
+  /**
+   * The visitor ID that the tracker of the browser has stored, if any.
+   *
+   * It is only there when the visitor has accepted the cookies.
+   */
+  public function visitorId(Request $request): string {
+    foreach ($request->cookies->all() as $name => $value) {
+      // PHP replaces the dots of "_pk_id.1.1fff".
+      if (is_string($value) && str_starts_with((string) $name, '_pk_id_' . $this->settings->siteId() . '_') && preg_match('/^([0-9a-f]{16})(?:\.|$)/', $value, $matches)) {
+        return $matches[1];
+      }
+    }
+    return '';
   }
 
   /**
@@ -147,7 +179,7 @@ class ServerTracker {
   protected function accepts(Request $request): bool {
     // Matomo refuses the IP address of the visitor without a token, all visits
     // would come from this server.
-    if (!$this->settings->isActive() || !$this->settings->usesServer() || !$this->connection->hasToken()) {
+    if (!$this->settings->isActive() || $this->settings->siteId() < 1 || !$this->connection->hasToken()) {
       return FALSE;
     }
     return !$this->settings->get('do_not_track')

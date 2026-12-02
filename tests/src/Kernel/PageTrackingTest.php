@@ -508,18 +508,21 @@ class PageTrackingTest extends MatomoSiteKitKernelTestBase {
   }
 
   /**
-   * A missing page is an error in Matomo.
+   * A missing or forbidden page is an error in Matomo.
    */
-  public function testNotFound(): void {
+  public function testErrorPages(): void {
     $this->assertStringContainsString('window._mtm.push({"event":"error_404"});', $this->snippet('/missing'));
     $this->assertStringNotContainsString('error_404"}', $this->snippet('/user/register'));
 
+    $this->assertStringContainsString('window._mtm.push({"event":"error_403"});', $this->snippet('/user/1'));
+
     $this->configure(['method' => 'classic']);
+    $this->assertStringContainsString('["trackEvent","Error","Error 403","error_403"]', $this->snippet('/user/1'));
     $snippet = $this->snippet('/missing');
     $this->assertStringContainsString("'404/URL = '", $snippet);
     $this->assertStringContainsString('_paq.push(["trackPageView"]);_paq.push(["trackEvent","Error","Error 404","error_404"]);', $snippet);
 
-    $this->configure(['method' => 'classic', 'not_found' => FALSE]);
+    $this->configure(['method' => 'classic', 'error_pages' => FALSE]);
     $this->assertStringNotContainsString('404', $this->snippet('/missing'));
   }
 

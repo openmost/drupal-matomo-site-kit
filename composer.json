@@ -15,6 +15,8 @@
         "drupal/core": "^10.3 || ^11 || ^12"
     },
     "require-dev": {
+        "drupal/commerce": "^3.0",
+        "drupal/commerce_wishlist": "^3.0@RC",
         "drupal/csp": "^1.32 || ^2.0",
         "drupal/webform": "^6.3"
     }

@@ -1,0 +1,61 @@
+<?php
+
+/**
+ * @file
+ * Hook implementations for Drupal versions without hook classes.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\matomo_site_kit_commerce\Hook\CommerceHooks;
+use Drupal\views\ViewExecutable;
+
+/**
+ * Implements hook_help().
+ */
+#[LegacyHook]
+function matomo_site_kit_commerce_help(string $route_name): string {
+  return \Drupal::service(CommerceHooks::class)->help($route_name);
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the settings of Matomo Site Kit.
+ */
+#[LegacyHook]
+function matomo_site_kit_commerce_form_matomo_site_kit_settings_alter(array &$form): void {
+  \Drupal::service(CommerceHooks::class)->settingsFormAlter($form);
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+#[LegacyHook]
+function matomo_site_kit_commerce_page_attachments(array &$attachments): void {
+  \Drupal::service(CommerceHooks::class)->pageAttachments($attachments);
+}
+
+/**
+ * Implements hook_views_post_render().
+ */
+#[LegacyHook]
+function matomo_site_kit_commerce_views_post_render(ViewExecutable $view, mixed &$output): void {
+  \Drupal::service(CommerceHooks::class)->viewsPostRender($view, $output);
+}
+
+/**
+ * Implements hook_matomo_site_kit_ecommerce_view_alter().
+ */
+#[LegacyHook]
+function matomo_site_kit_commerce_matomo_site_kit_ecommerce_view_alter(array &$view, CacheableMetadata $cacheability): void {
+  \Drupal::service(CommerceHooks::class)->ecommerceViewAlter($view, $cacheability);
+}
+
+/**
+ * Implements hook_matomo_site_kit_page_context_alter().
+ */
+#[LegacyHook]
+function matomo_site_kit_commerce_matomo_site_kit_page_context_alter(array &$context): void {
+  \Drupal::service(CommerceHooks::class)->pageContextAlter($context);
+}

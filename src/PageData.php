@@ -78,16 +78,38 @@ class PageData {
     }
 
     $data = [];
-    $email = mb_strtolower(trim((string) $user->getEmail()));
+    if ($email = trim((string) $user->getEmail())) {
+      $data['sha256_email_address'] = self::hashEmail($email);
+    }
+    $this->moduleHandler->alter('matomo_site_kit_user_data', $data, $user);
+    return $data;
+  }
+
+  /**
+   * Hashes an email address the way Google Ads expects it.
+   */
+  public static function hashEmail(string $email): string {
+    $email = mb_strtolower(trim($email));
     // Google ignores the dots of its own addresses and expects the same here.
     if (preg_match('/^(.+)@(gmail|googlemail)\.com$/', $email, $matches)) {
       $email = str_replace('.', '', $matches[1]) . '@' . $matches[2] . '.com';
     }
-    if ($email !== '') {
-      $data['sha256_email_address'] = hash('sha256', $email);
-    }
-    $this->moduleHandler->alter('matomo_site_kit_user_data', $data, $user);
-    return $data;
+    return hash('sha256', $email);
+  }
+
+  /**
+   * The product or the product category that the page shows.
+   *
+   * @param \Drupal\Core\Cache\CacheableMetadata $cacheability
+   *   Collects the cacheability of the values.
+   *
+   * @return array{sku?: string, name?: string, categories?: string[], price?: float}
+   *   The values, an empty array on other pages.
+   */
+  public function ecommerceView(CacheableMetadata $cacheability): array {
+    $view = [];
+    $this->moduleHandler->alter('matomo_site_kit_ecommerce_view', $view, $cacheability);
+    return $view;
   }
 
   /**

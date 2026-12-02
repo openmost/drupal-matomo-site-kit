@@ -1,0 +1,8 @@
+commerce:
+  version: VERSION
+  js:
+    js/commerce.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

@@ -66,9 +66,10 @@ class SnippetBuilder {
    *   - domains: domains of the same site.
    *   - heartbeat: delay in seconds, 0 to disable.
    *   - dimensions: values keyed by action custom dimension ID.
+   *   - ecommerce_view: the product or the category of the page.
    *   - custom_code: JavaScript to run before the page view.
    *   - page_view: FALSE when trackSiteSearch replaces the page view.
-   *   - not_found: whether the page is missing.
+   *   - error: 403 or 404, if the page is an error to track.
    */
   public function classic(string $script_url, string $tracker_url, int $site_id, array $options): string {
     $commands = match ($options['consent_mode'] ?? 'none') {
@@ -92,13 +93,22 @@ class SnippetBuilder {
     foreach ($options['dimensions'] ?? [] as $id => $value) {
       $commands[] = ['setCustomDimension', (int) $id, (string) $value];
     }
+    if ($view = $options['ecommerce_view'] ?? []) {
+      $commands[] = [
+        'setEcommerceView',
+        $view['sku'] ?? FALSE,
+        $view['name'] ?? FALSE,
+        $view['categories'] ?? [],
+        $view['price'] ?? FALSE,
+      ];
+    }
     $js = 'var _paq=window._paq=window._paq||[];' . $this->commands($commands) . self::USER_MARKER;
 
     $commands = ($options['page_view'] ?? TRUE) ? [['trackPageView']] : [];
-    if (!empty($options['not_found'])) {
-      // The title Matomo recommends, to list the missing pages and their links.
-      $js .= "_paq.push(['setDocumentTitle','404/URL = '+encodeURIComponent(location.pathname+location.search)+'/From = '+encodeURIComponent(document.referrer)]);";
-      $commands[] = ['trackEvent', 'Error', 'Error 404', 'error_404'];
+    if ($error = $options['error'] ?? NULL) {
+      // The title Matomo recommends, to list the errors and their links.
+      $js .= "_paq.push(['setDocumentTitle','$error/URL = '+encodeURIComponent(location.pathname+location.search)+'/From = '+encodeURIComponent(document.referrer)]);";
+      $commands[] = ['trackEvent', 'Error', "Error $error", "error_$error"];
     }
     $commands[] = ['enableLinkTracking'];
     if (!empty($options['custom_code'])) {

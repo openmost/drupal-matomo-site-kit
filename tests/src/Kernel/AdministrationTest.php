@@ -58,7 +58,7 @@ class AdministrationTest extends MatomoSiteKitKernelTestBase {
       'contact_links' => TRUE,
       'form_events' => TRUE,
       'consent_service' => '',
-      'not_found' => TRUE,
+      'error_pages' => TRUE,
       'message_types' => [],
       'do_not_track' => FALSE,
       'domains' => '',
