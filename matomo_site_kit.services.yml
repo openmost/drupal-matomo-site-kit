@@ -1,0 +1,178 @@
+services:
+  Drupal\matomo_site_kit\TrackingSettings:
+    arguments: ['@config.factory']
+
+  Drupal\matomo_site_kit\PageContextBuilder:
+    arguments:
+      - '@current_route_match'
+      - '@path.matcher'
+      - '@language_manager'
+      - '@entity_type.manager'
+      - '@entity.repository'
+      - '@module_handler'
+      - '@title_resolver'
+      - '@request_stack'
+
+  Drupal\matomo_site_kit\SearchDetector:
+    arguments:
+      [
+        '@current_route_match',
+        '@request_stack',
+        '@module_handler',
+        '@pager.manager',
+        '@config.factory',
+      ]
+
+  Drupal\matomo_site_kit\TrackingPolicy:
+    arguments:
+      [
+        '@current_route_match',
+        '@request_stack',
+        '@router.admin_context',
+        '@path.matcher',
+        '@path.current',
+        '@path_alias.manager',
+      ]
+
+  Drupal\matomo_site_kit\SnippetBuilder: {}
+
+  Drupal\matomo_site_kit\PageData:
+    arguments:
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@Drupal\matomo_site_kit\PageContextBuilder'
+      - '@Drupal\matomo_site_kit\SearchDetector'
+      - '@current_user'
+      - '@private_key'
+      - '@entity_type.manager'
+      - '@module_handler'
+
+  Drupal\matomo_site_kit\ConsentServices:
+    arguments:
+      [
+        '@module_handler',
+        '@extension.list.module',
+        '@entity_type.manager',
+        '@config.factory',
+      ]
+
+  Drupal\matomo_site_kit\VisitorEvents:
+    arguments:
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@Drupal\matomo_site_kit\TrackingPolicy'
+      - '@current_user'
+      - '@request_stack'
+      - '@module_handler'
+
+  Drupal\matomo_site_kit\ServerTracker:
+    arguments:
+      - '@http_client'
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@Drupal\matomo_site_kit\MatomoConnection'
+      - '@logger.channel.matomo_site_kit'
+      - '@cache.default'
+      - '@datetime.time'
+
+  Drupal\matomo_site_kit\ChartBuilder:
+    arguments: ['@date.formatter']
+
+  Drupal\matomo_site_kit\ReportBuilder:
+    arguments:
+      - '@Drupal\matomo_site_kit\MatomoConnection'
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@Drupal\matomo_site_kit\ChartBuilder'
+      - '@date.formatter'
+      - '@datetime.time'
+      - '@module_handler'
+
+  Drupal\matomo_site_kit\MatomoConnection:
+    arguments:
+      - '@http_client'
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@state'
+      - '@cache.default'
+      - '@datetime.time'
+      - '@logger.channel.matomo_site_kit'
+      - '@language_manager'
+
+  Drupal\matomo_site_kit\LegacyModuleImporter:
+    arguments: ['@config.factory']
+
+  Drupal\matomo_site_kit\Hook\HelpHooks: {}
+
+  Drupal\matomo_site_kit\Hook\RequirementsHooks:
+    arguments:
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@module_handler'
+      - '@Drupal\matomo_site_kit\MatomoConnection'
+
+  Drupal\matomo_site_kit\Hook\AnnotationHooks:
+    arguments:
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@Drupal\matomo_site_kit\MatomoConnection'
+      - '@entity_type.manager'
+
+  Drupal\matomo_site_kit\Hook\PageHooks:
+    arguments:
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@Drupal\matomo_site_kit\TrackingPolicy'
+      - '@Drupal\matomo_site_kit\PageData'
+      - '@Drupal\matomo_site_kit\SearchDetector'
+      - '@Drupal\matomo_site_kit\SnippetBuilder'
+      - '@Drupal\matomo_site_kit\VisitorEvents'
+      - '@Drupal\matomo_site_kit\ConsentServices'
+      - '@current_user'
+      - '@request_stack'
+
+  Drupal\matomo_site_kit\Hook\VisitorEventHooks:
+    arguments:
+      - '@Drupal\matomo_site_kit\VisitorEvents'
+      - '@current_user'
+
+  logger.channel.matomo_site_kit:
+    parent: logger.channel_base
+    arguments: ['matomo_site_kit']
+
+  matomo_site_kit.page_description_subscriber:
+    class: Drupal\matomo_site_kit\EventSubscriber\PageDescriptionSubscriber
+    arguments:
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@Drupal\matomo_site_kit\TrackingPolicy'
+      - '@Drupal\matomo_site_kit\PageData'
+      - '@current_user'
+    tags:
+      - { name: event_subscriber }
+
+  matomo_site_kit.visitor_event_subscriber:
+    class: Drupal\matomo_site_kit\EventSubscriber\VisitorEventSubscriber
+    arguments:
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@Drupal\matomo_site_kit\VisitorEvents'
+      - !service_closure '@Drupal\matomo_site_kit\ServerTracker'
+    tags:
+      - { name: event_subscriber }
+
+  matomo_site_kit.user_data_subscriber:
+    class: Drupal\matomo_site_kit\EventSubscriber\UserDataSubscriber
+    arguments:
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@Drupal\matomo_site_kit\PageData'
+      - '@Drupal\matomo_site_kit\SnippetBuilder'
+    tags:
+      - { name: event_subscriber }
+
+  matomo_site_kit.csp_subscriber:
+    class: Drupal\matomo_site_kit\EventSubscriber\CspSubscriber
+    arguments:
+      - '@Drupal\matomo_site_kit\TrackingSettings'
+      - '@?csp.policy_helper'
+    tags:
+      - { name: event_subscriber }
+
+  # Runs before the page cache (priority 200), to see the cached pages too.
+  matomo_site_kit.server_tracking_middleware:
+    class: Drupal\matomo_site_kit\StackMiddleware\ServerTrackingMiddleware
+    arguments:
+      - !service_closure '@Drupal\matomo_site_kit\ServerTracker'
+      - !service_closure '@Drupal\matomo_site_kit\TrackingSettings'
+    tags:
+      - { name: http_middleware, priority: 240 }

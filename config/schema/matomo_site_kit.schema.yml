@@ -1,0 +1,187 @@
+matomo_site_kit.settings:
+  type: config_object
+  label: 'Matomo Site Kit settings'
+  constraints:
+    FullyValidatable: ~
+  mapping:
+    host:
+      type: string
+      label: 'Matomo URL, without trailing slash'
+      constraints:
+        Regex:
+          pattern: '#^(https?://[^\s/?\#"<>]+(/[^\s?\#"<>]*)?)?$#i'
+          message: 'This is not a valid Matomo URL.'
+    site_id:
+      type: integer
+      label: 'Matomo site ID'
+      constraints:
+        Range:
+          min: 0
+    method:
+      type: string
+      label: 'Tracking method'
+      constraints:
+        Choice:
+          choices: [disabled, tag_manager, classic, server]
+    container_id:
+      type: string
+      label: 'Tag Manager container ID'
+      constraints:
+        Regex:
+          pattern: '/^[A-Za-z0-9_]*$/'
+          message: 'This is not a valid container ID.'
+    datalayer:
+      type: mapping
+      label: 'dataLayer'
+      mapping:
+        name:
+          type: string
+          label: 'Name of the dataLayer'
+          constraints:
+            Choice:
+              choices: [_mtm, dataLayer]
+        config:
+          type: boolean
+          label: 'Push the Matomo configuration'
+        page_context:
+          type: boolean
+          label: 'Push the page context'
+        forms:
+          type: boolean
+          label: 'Push form submissions'
+    user_id:
+      type: boolean
+      label: 'Track the User ID of authenticated users'
+    user_data:
+      type: boolean
+      label: 'Push the user-provided data of authenticated users to the dataLayer'
+    site_search:
+      type: boolean
+      label: 'Track site search'
+    site_search_target:
+      type: string
+      label: 'Where Tag Manager sites send site search'
+      constraints:
+        Choice:
+          choices: [tracker, datalayer]
+    account_events:
+      type: boolean
+      label: 'Track logins, logouts and registrations'
+    form_events:
+      type: boolean
+      label: 'Track the webforms and contact forms that Drupal accepted'
+    contact_links:
+      type: boolean
+      label: 'Track clicks on email and phone links'
+    not_found:
+      type: boolean
+      label: 'Track missing pages as errors'
+    message_types:
+      type: sequence
+      label: 'Types of the Drupal messages to track'
+      sequence:
+        type: string
+        label: 'Message type'
+        constraints:
+          Choice:
+            choices: [status, warning, error]
+    ai_chatbots:
+      type: boolean
+      label: 'Track AI chatbots'
+    consent_mode:
+      type: string
+      label: 'Consent mode of the classic tracking code'
+      constraints:
+        Choice:
+          choices:
+            [none, require_consent, require_cookie_consent, disable_cookies]
+    consent_service:
+      type: string
+      label: 'Choice of the cookie banner that applies to Matomo'
+      constraints:
+        Regex:
+          pattern: '/^(auto|(eu_cookie_compliance|klaro|cookies):[a-z0-9_.-]*)?$/i'
+          message: 'Choose one of the listed choices.'
+    do_not_track:
+      type: boolean
+      label: 'Respect the Do Not Track setting of browsers'
+    heartbeat:
+      type: integer
+      label: 'Heartbeat timer delay in seconds, 0 to disable'
+      constraints:
+        Range:
+          min: 0
+          max: 3600
+    domains:
+      type: sequence
+      label: 'Domains measured as one site by the classic tracking code'
+      sequence:
+        type: string
+        label: 'Domain'
+        constraints:
+          Regex:
+            pattern: '#^(\*\.)?[a-z0-9-]+(\.[a-z0-9-]+)*(:\d+)?(/[^\s"<>]*)?$#i'
+            message: 'Enter domains without protocol, such as www.example.com.'
+    custom_code:
+      type: string
+      label: 'JavaScript added to the classic tracking code before the page view'
+      constraints:
+        Regex:
+          pattern: '#<(/?script|!--)#i'
+          match: false
+          message: 'Enter JavaScript only, without script tags.'
+    custom_dimensions:
+      type: sequence
+      label: 'Page context keys sent as action custom dimensions, keyed by dimension ID'
+      sequence:
+        type: string
+        label: 'Page context key'
+        constraints:
+          Regex:
+            pattern: '/^[A-Za-z0-9_]+$/'
+            message: 'This is not a valid key.'
+    annotations:
+      type: mapping
+      label: 'Annotations'
+      mapping:
+        content_types:
+          type: sequence
+          label: 'Content types annotated when they are published'
+          sequence:
+            type: string
+            label: 'Content type ID'
+            constraints:
+              ConfigExists:
+                prefix: node.type.
+        format:
+          type: string
+          label: 'Text of the annotation'
+    excluded_roles:
+      type: sequence
+      label: 'Roles that are not tracked'
+      sequence:
+        type: string
+        label: 'Role ID'
+        constraints:
+          ConfigExists:
+            prefix: user.role.
+    excluded_paths:
+      type: sequence
+      label: 'Paths that are not tracked'
+      sequence:
+        type: string
+        label: 'Path pattern'
+        constraints:
+          Regex:
+            pattern: '#^/#'
+            message: 'Each path must start with a slash.'
+
+block.settings.matomo_site_kit_opt_out:
+  type: block_settings
+  label: 'Matomo opt-out block'
+  constraints:
+    FullyValidatable: ~
+  mapping:
+    show_intro:
+      type: boolean
+      label: 'Show the introduction text'

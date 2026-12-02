@@ -1,0 +1,9 @@
+parameters:
+  level: 6
+  paths:
+    - .
+  ignoreErrors:
+    # Array shapes are documented in prose, as in Drupal core.
+    - identifier: missingType.iterableValue
+    # Factory methods of Drupal plugins, forms and controllers.
+    - identifier: new.static

@@ -1,0 +1,5 @@
+matomo_site_kit.node_report:
+  title: 'Statistics'
+  route_name: matomo_site_kit.node_report
+  base_route: entity.node.canonical
+  weight: 50

@@ -1,0 +1,11 @@
+administer matomo site kit:
+  title: 'Administer Matomo Site Kit'
+  description: 'Change the Matomo instance and the scripts loaded on every page.'
+  restrict access: true
+add matomo site kit code:
+  title: 'Add custom code to the Matomo tracking code'
+  description: 'Write JavaScript that runs on every tracked page. Give it to people who may already change the code of the site.'
+  restrict access: true
+view matomo site kit reports:
+  title: 'View Matomo reports'
+  description: 'See the figures of the whole site in Reports and those of each content.'

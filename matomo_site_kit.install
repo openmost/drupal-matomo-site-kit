@@ -1,0 +1,55 @@
+<?php
+
+/**
+ * @file
+ * Install, uninstall and status report of Matomo Site Kit.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Extension\Requirement\RequirementSeverity;
+use Drupal\Core\Hook\Attribute\LegacyRequirementsHook;
+use Drupal\Core\Url;
+use Drupal\matomo_site_kit\Hook\RequirementsHooks;
+use Drupal\matomo_site_kit\LegacyModuleImporter;
+use Drupal\matomo_site_kit\MatomoConnection;
+
+/**
+ * Implements hook_install().
+ */
+function matomo_site_kit_install(bool $is_syncing): void {
+  // The imported configuration wins when it is being synchronized.
+  if ($is_syncing) {
+    return;
+  }
+
+  $url = Url::fromRoute('matomo_site_kit.settings')->toString();
+  if (\Drupal::service(LegacyModuleImporter::class)->import()) {
+    \Drupal::messenger()->addWarning(t('The settings of the Matomo Analytics module were copied. Uninstall it, then <a href=":url">choose a tracking method in Matomo Site Kit</a>.', [':url' => $url]));
+  }
+  else {
+    \Drupal::messenger()->addStatus(t('<a href=":url">Connect your Matomo instance</a> to start tracking.', [':url' => $url]));
+  }
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function matomo_site_kit_uninstall(): void {
+  \Drupal::service(MatomoConnection::class)->deleteToken();
+}
+
+/**
+ * Implements hook_requirements().
+ *
+ * Drupal 11.2 and later call hook_runtime_requirements() instead.
+ *
+ * @see \Drupal\matomo_site_kit\Hook\RequirementsHooks::runtimeRequirements()
+ */
+#[LegacyRequirementsHook]
+function matomo_site_kit_requirements(string $phase): array {
+  if ($phase !== 'runtime' || enum_exists(RequirementSeverity::class)) {
+    return [];
+  }
+  return \Drupal::service(RequirementsHooks::class)->runtimeRequirements();
+}

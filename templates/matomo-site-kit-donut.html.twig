@@ -1,0 +1,42 @@
+{#
+/**
+ * @file
+ * Default theme implementation of a donut chart with its figures.
+ *
+ * Available variables:
+ * - title: Title of the chart.
+ * - total: Formatted total.
+ * - total_label: What is counted.
+ * - slices: One item per slice, each with:
+ *   - label: Name of the slice.
+ *   - slot: Number of its color.
+ *   - value: Formatted value.
+ *   - share: Formatted percentage.
+ *   - length: Length of the arc, in percent.
+ *   - offset: Where the arc starts.
+ *
+ * @ingroup themeable
+ */
+#}
+<div class="matomo-site-kit-donut">
+  <div class="matomo-site-kit-donut__chart" aria-hidden="true">
+    <svg viewBox="0 0 40 40">
+      {% for slice in slices %}
+        <circle class="matomo-site-kit-color-{{ slice.slot }}" cx="20" cy="20" r="15.9155" stroke-dasharray="{{ slice.length }} {{ 100 - slice.length }}" stroke-dashoffset="{{ slice.offset }}"><title>{{ slice.label }}: {{ slice.value }} ({{ slice.share }})</title></circle>
+      {% endfor %}
+    </svg>
+    <div class="matomo-site-kit-donut__total"><strong>{{ total }}</strong> {{ total_label }}</div>
+  </div>
+  <table class="matomo-site-kit-table">
+    <caption class="visually-hidden">{{ title }}</caption>
+    <tbody>
+      {% for slice in slices %}
+        <tr>
+          <th scope="row"><span class="matomo-site-kit-key matomo-site-kit-color-{{ slice.slot }}"></span>{{ slice.label }}</th>
+          <td class="matomo-site-kit-table__number">{{ slice.value }}</td>
+          <td class="matomo-site-kit-table__number">{{ slice.share }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

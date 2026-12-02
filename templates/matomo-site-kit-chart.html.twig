@@ -1,0 +1,82 @@
+{#
+/**
+ * @file
+ * Default theme implementation of a daily chart.
+ *
+ * The table holds the same figures for screen readers, and feeds the tooltip. The
+ * script turns the drawing into a slider that goes through the days.
+ *
+ * Available variables:
+ * - type: "lines" or "bars".
+ * - title: Title of the chart.
+ * - series: One item per series, each with:
+ *   - label: Name of the series.
+ *   - slot: Number of its color.
+ *   - path: SVG path, for lines.
+ *   - bars: Rectangles with x, y, width and height, for bars.
+ * - days: One item per day, each with:
+ *   - label: Short date.
+ *   - x: Horizontal position, in percent.
+ *   - visible: Whether the date is written under the chart.
+ *   - values: One item per series, with text and y.
+ * - ticks: Steps of the vertical axis, with label and y.
+ *
+ * @ingroup themeable
+ */
+#}
+<div class="matomo-site-kit-chart" data-matomo-site-kit-chart="{{ type }}">
+  <ul class="matomo-site-kit-legend" aria-hidden="true">
+    {% for item in series %}
+      <li><span class="matomo-site-kit-key matomo-site-kit-color-{{ item.slot }}"></span>{{ item.label }}</li>
+    {% endfor %}
+  </ul>
+  <div class="matomo-site-kit-chart__body">
+    {% for tick in ticks %}
+      <span class="matomo-site-kit-chart__tick" aria-hidden="true" style="top: {{ tick.y }}%">{{ tick.label }}</span>
+    {% endfor %}
+    <div class="matomo-site-kit-chart__plot" role="img" aria-label="{{ title }}">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        {% for tick in ticks %}
+          <line class="matomo-site-kit-chart__grid" x1="0" x2="100" y1="{{ tick.y }}" y2="{{ tick.y }}"/>
+        {% endfor %}
+        {% for item in series %}
+          {% if type == 'lines' %}
+            <path class="matomo-site-kit-chart__line matomo-site-kit-color-{{ item.slot }}" d="{{ item.path }}"/>
+          {% else %}
+            <g class="matomo-site-kit-chart__bars matomo-site-kit-color-{{ item.slot }}">
+              {% for bar in item.bars %}
+                <rect x="{{ bar.x }}" y="{{ bar.y }}" width="{{ bar.width }}" height="{{ bar.height }}"/>
+              {% endfor %}
+            </g>
+          {% endif %}
+        {% endfor %}
+      </svg>
+    </div>
+    {% for day in days|filter(day => day.visible) %}
+      <span class="matomo-site-kit-chart__date" aria-hidden="true" style="left: {{ day.x }}%">{{ day.label }}</span>
+    {% endfor %}
+  </div>
+  <div class="visually-hidden">
+  <table>
+    <caption>{{ title }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Date'|t }}</th>
+        {% for item in series %}
+          <th scope="col" data-slot="{{ item.slot }}">{{ item.label }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for day in days %}
+        <tr data-x="{{ day.x }}">
+          <th scope="row">{{ day.label }}</th>
+          {% for value in day.values %}
+            <td{% if value.y is not null %} data-y="{{ value.y }}"{% endif %}>{{ value.text }}</td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>

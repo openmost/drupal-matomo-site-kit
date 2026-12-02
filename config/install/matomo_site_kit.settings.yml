@@ -1,0 +1,31 @@
+host: ''
+site_id: 0
+method: tag_manager
+container_id: ''
+datalayer:
+  name: _mtm
+  config: true
+  page_context: true
+  forms: true
+user_id: false
+user_data: false
+site_search: true
+site_search_target: tracker
+account_events: true
+form_events: true
+contact_links: true
+not_found: true
+message_types: {}
+ai_chatbots: true
+consent_mode: none
+consent_service: auto
+do_not_track: false
+heartbeat: 15
+domains: {}
+custom_code: ''
+custom_dimensions: {}
+annotations:
+  content_types: {}
+  format: '{content_type} published: {title}'
+excluded_roles: {}
+excluded_paths: {}

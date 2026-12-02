@@ -1,0 +1,21 @@
+/**
+ * @file
+ * Settings form.
+ */
+
+.matomo-site-kit-sample {
+  overflow-x: auto;
+  max-width: 40rem;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  white-space: pre;
+  border: 1px solid rgb(128, 128, 128, 0.35);
+  border-radius: 4px;
+  background: rgb(128, 128, 128, 0.08);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.matomo-site-kit-code {
+  font-family: monospace;
+}

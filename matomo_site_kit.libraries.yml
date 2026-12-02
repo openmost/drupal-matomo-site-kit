@@ -1,0 +1,73 @@
+search:
+  version: VERSION
+  js:
+    js/search.js: {}
+  dependencies:
+    - core/drupalSettings
+
+forms:
+  version: VERSION
+  js:
+    js/forms.js: {}
+  dependencies:
+    - core/drupalSettings
+
+events:
+  version: VERSION
+  js:
+    js/events.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+
+consent:
+  version: VERSION
+  js:
+    js/consent.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+
+contact:
+  version: VERSION
+  js:
+    js/contact.js: {}
+  dependencies:
+    - core/drupalSettings
+
+messages:
+  version: VERSION
+  js:
+    js/messages.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+
+settings:
+  version: VERSION
+  js:
+    js/settings.js: {}
+  css:
+    component:
+      css/settings.css: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.form
+    - core/drupal.vertical-tabs
+    - core/jquery
+    - core/once
+
+chart:
+  version: VERSION
+  js:
+    js/chart.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+report:
+  version: VERSION
+  css:
+    component:
+      css/report.css: {}

@@ -1,0 +1,21 @@
+{
+    "name": "drupal/matomo_site_kit",
+    "description": "Matomo Analytics and Matomo Tag Manager for Drupal, with a native dataLayer, site search, AI chatbot tracking and privacy options.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://www.drupal.org/project/matomo_site_kit",
+    "authors": [
+        {
+            "name": "Openmost",
+            "homepage": "https://openmost.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "drupal/core": "^10.3 || ^11 || ^12"
+    },
+    "require-dev": {
+        "drupal/csp": "^1.32 || ^2.0",
+        "drupal/webform": "^6.3"
+    }
+}

@@ -1,0 +1,31 @@
+matomo_site_kit.settings:
+  path: '/admin/config/services/matomo-site-kit'
+  defaults:
+    _form: '\Drupal\matomo_site_kit\Form\SettingsForm'
+    _title: 'Matomo Site Kit'
+  requirements:
+    _permission: 'administer matomo site kit'
+
+matomo_site_kit.report:
+  path: '/admin/reports/matomo'
+  defaults:
+    _controller: '\Drupal\matomo_site_kit\Controller\ReportController::overview'
+    _title: 'Matomo'
+  requirements:
+    _permission: 'view matomo site kit reports'
+
+matomo_site_kit.node_report:
+  path: '/node/{node}/matomo'
+  defaults:
+    _controller: '\Drupal\matomo_site_kit\Controller\ReportController::node'
+    _title_callback: '\Drupal\matomo_site_kit\Controller\ReportController::nodeTitle'
+  requirements:
+    _permission: 'view matomo site kit reports'
+    _entity_access: 'node.view'
+    _module_dependencies: 'node'
+    node: \d+
+  options:
+    _admin_route: TRUE
+    parameters:
+      node:
+        type: entity:node

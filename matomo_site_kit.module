@@ -1,0 +1,129 @@
+<?php
+
+/**
+ * @file
+ * Hook implementations for Drupal versions without hook classes.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\matomo_site_kit\Hook\AnnotationHooks;
+use Drupal\matomo_site_kit\Hook\HelpHooks;
+use Drupal\matomo_site_kit\Hook\PageHooks;
+use Drupal\matomo_site_kit\Hook\VisitorEventHooks;
+use Drupal\node\NodeInterface;
+use Drupal\user\UserInterface;
+use Drupal\views\ViewExecutable;
+use Drupal\webform\WebformSubmissionInterface;
+
+/**
+ * Implements hook_help().
+ */
+#[LegacyHook]
+function matomo_site_kit_help(string $route_name, RouteMatchInterface $route_match): string {
+  return \Drupal::service(HelpHooks::class)->help($route_name);
+}
+
+/**
+ * Implements hook_theme().
+ */
+#[LegacyHook]
+function matomo_site_kit_theme(): array {
+  return \Drupal::service(HelpHooks::class)->theme();
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert().
+ */
+#[LegacyHook]
+function matomo_site_kit_node_insert(NodeInterface $node): void {
+  \Drupal::service(AnnotationHooks::class)->nodeInsert($node);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update().
+ */
+#[LegacyHook]
+function matomo_site_kit_node_update(NodeInterface $node): void {
+  \Drupal::service(AnnotationHooks::class)->nodeUpdate($node);
+}
+
+/**
+ * Implements hook_user_login().
+ */
+#[LegacyHook]
+function matomo_site_kit_user_login(UserInterface $account): void {
+  \Drupal::service(VisitorEventHooks::class)->userLogin($account);
+}
+
+/**
+ * Implements hook_user_logout().
+ */
+#[LegacyHook]
+function matomo_site_kit_user_logout(AccountInterface $account): void {
+  \Drupal::service(VisitorEventHooks::class)->userLogout($account);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert().
+ */
+#[LegacyHook]
+function matomo_site_kit_user_insert(UserInterface $account): void {
+  \Drupal::service(VisitorEventHooks::class)->userInsert($account);
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter().
+ */
+#[LegacyHook]
+function matomo_site_kit_form_contact_message_form_alter(array &$form): void {
+  \Drupal::service(VisitorEventHooks::class)->contactMessageFormAlter($form);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert().
+ */
+#[LegacyHook]
+function matomo_site_kit_webform_submission_insert(WebformSubmissionInterface $submission): void {
+  \Drupal::service(VisitorEventHooks::class)->webformSubmissionInsert($submission);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update().
+ */
+#[LegacyHook]
+function matomo_site_kit_webform_submission_update(WebformSubmissionInterface $submission): void {
+  \Drupal::service(VisitorEventHooks::class)->webformSubmissionUpdate($submission);
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+#[LegacyHook]
+function matomo_site_kit_page_attachments(array &$attachments): void {
+  \Drupal::service(PageHooks::class)->pageAttachments($attachments);
+}
+
+/**
+ * Implements hook_views_pre_build().
+ */
+#[LegacyHook]
+function matomo_site_kit_views_pre_build(ViewExecutable $view): void {
+  \Drupal::service(PageHooks::class)->viewsPreBuild($view);
+}
+
+/**
+ * Implements hook_views_post_render().
+ *
+ * @param \Drupal\views\ViewExecutable $view
+ *   The rendered view.
+ * @param mixed $output
+ *   The render array of the view, or a string for some displays.
+ */
+#[LegacyHook]
+function matomo_site_kit_views_post_render(ViewExecutable $view, mixed &$output): void {
+  \Drupal::service(PageHooks::class)->viewsPostRender($view, $output);
+}

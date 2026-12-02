@@ -1,0 +1,31 @@
+{#
+/**
+ * @file
+ * Default theme implementation of key figures.
+ *
+ * Available variables:
+ * - items: One item per figure, each with:
+ *   - label: Name of the metric.
+ *   - value: Formatted value of the period.
+ *   - line: SVG path of the daily curve, empty without data.
+ *   - area: SVG path of the surface under the curve.
+ *
+ * @ingroup themeable
+ */
+#}
+<dl class="matomo-site-kit-kpis">
+  {% for item in items %}
+    <div class="matomo-site-kit-card matomo-site-kit-kpi">
+      <dt class="matomo-site-kit-kpi__label">{{ item.label }}</dt>
+      <dd class="matomo-site-kit-kpi__value">{{ item.value }}</dd>
+      {% if item.line %}
+        <dd class="matomo-site-kit-kpi__curve" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path class="matomo-site-kit-kpi__area" d="{{ item.area }}"/>
+            <path class="matomo-site-kit-kpi__line" d="{{ item.line }}"/>
+          </svg>
+        </dd>
+      {% endif %}
+    </div>
+  {% endfor %}
+</dl>

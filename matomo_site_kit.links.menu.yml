@@ -1,0 +1,10 @@
+matomo_site_kit.settings:
+  title: 'Matomo Site Kit'
+  description: 'Connect Matomo, choose the tracking method and configure the dataLayer.'
+  parent: system.admin_config_services
+  route_name: matomo_site_kit.settings
+matomo_site_kit.report:
+  title: 'Matomo'
+  description: 'Visits, channels and most viewed pages.'
+  parent: system.admin_reports
+  route_name: matomo_site_kit.report
