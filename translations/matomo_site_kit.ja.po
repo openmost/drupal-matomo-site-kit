@@ -1,0 +1,618 @@
+# Japanese translation of Matomo Site Kit
+msgid ""
+msgstr ""
+"Project-Id-Version: Matomo Site Kit (1.0.x)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "403 and 404 pages"
+msgstr "403ページと404ページ"
+
+msgid "<a href=\":url\">Connect your Matomo instance</a> to start tracking."
+msgstr "トラッキングを始めるには、<a href=\":url\">Matomoインスタンスを接続</a>してください。"
+
+msgid "@url is available."
+msgstr "@urlは利用可能です。"
+
+msgid "A token is saved. Enter a new one to replace it."
+msgstr "トークンは保存済みです。変更するには新しいトークンを入力してください。"
+
+msgid "AI chatbots"
+msgstr "AIチャットボット"
+
+msgid "Accounts"
+msgstr "アカウント"
+
+msgid "Acquisition"
+msgstr "集客"
+
+msgid "Add a dimension"
+msgstr "ディメンションを追加"
+
+msgid "Add a site ID and an auth token in the <a href=\":url\">Matomo Site Kit settings</a> to see your reports here."
+msgstr "ここにレポートを表示するには、<a href=\":url\">Matomo Site Kitの設定</a>でサイトIDと認証トークンを入力してください。"
+
+msgid "Add custom code to the Matomo tracking code"
+msgstr "Matomoのトラッキングコードにカスタムコードを追加"
+
+msgid "Address of your Matomo On-Premise or Matomo Cloud instance."
+msgstr "Matomo On-PremiseまたはMatomo Cloudインスタンスのアドレスです。"
+
+msgid "Administer Matomo Site Kit"
+msgstr "Matomo Site Kitの管理"
+
+msgid "Annotate the Matomo graphs when this content is published"
+msgstr "このコンテンツの公開時にMatomoのグラフにアノテーションを追加する"
+
+msgid "Annotations"
+msgstr "アノテーション"
+
+msgid "Auth token"
+msgstr "認証トークン"
+
+msgid "Auth token missing"
+msgstr "認証トークンがありません"
+
+msgid "Automatic (@choice)"
+msgstr "自動（@choice）"
+
+msgid "Available values: {content_type}, {title}, {url}, {author}."
+msgstr "使用できる値：{content_type}、{title}、{url}、{author}。"
+
+msgid "Average page load time per day"
+msgstr "1日ごとの平均ページ読み込み時間"
+
+msgid "Average time on page"
+msgstr "平均ページ滞在時間"
+
+msgid "Average visit duration"
+msgstr "ビジットの平均滞在時間"
+
+msgid "Bounce rate"
+msgstr "直帰率"
+
+msgid "Calling Matomo…"
+msgstr "Matomoに接続しています…"
+
+msgid "Calls _paq.push([\"trackSiteSearch\"]) once the container has started its tracker. Fills the Site Search reports without any tag. To avoid a page view next to each search, block your page view tag when page_type is \"search\"."
+msgstr "コンテナがトラッカーを起動した後に_paq.push([\"trackSiteSearch\"])を呼び出します。タグがなくても「サイト検索」レポートにデータが入ります。検索のたびにページビューが記録されるのを避けるには、page_typeが\"search\"のときにページビュータグをブロックしてください。"
+
+msgid "Change the Matomo instance and the scripts loaded on every page."
+msgstr "Matomoインスタンスと、すべてのページで読み込まれるスクリプトを変更できます。"
+
+msgid "Choice of your banner that applies to Matomo."
+msgstr "バナーの選択項目のうち、Matomoに適用するものです。"
+
+msgid "Classic tracking code"
+msgstr "通常のトラッキングコード"
+
+msgid "Classic tracking code, site @site"
+msgstr "通常のトラッキングコード、サイト@site"
+
+msgid "Confirmations"
+msgstr "完了メッセージ"
+
+msgid "Connect Matomo, choose the tracking method and configure the dataLayer."
+msgstr "Matomoを接続し、トラッキング方法を選択して、dataLayerを設定します。"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Connected to the Matomo site %name."
+msgstr "Matomoのサイト%nameに接続しました。"
+
+msgid "Connecting Matomo"
+msgstr "Matomoの接続"
+
+msgid "Connection"
+msgstr "接続"
+
+msgid "Consent"
+msgstr "同意"
+
+msgid "Contact links"
+msgstr "連絡先リンク"
+
+msgid "Container"
+msgstr "コンテナ"
+
+msgid "Container ID, script URL or the whole embed code. Paste the code of a staging environment to load that environment."
+msgstr "コンテナID、スクリプトのURL、または埋め込みコード全体を入力します。ステージング環境のコードを貼り付けると、その環境が読み込まれます。"
+
+msgid "Content path"
+msgstr "コンテンツのパス"
+
+msgid "Content title"
+msgstr "コンテンツのタイトル"
+
+msgid "Cookie banner"
+msgstr "Cookieバナー"
+
+msgid "Create action scope dimensions in Matomo, then enter their ID here."
+msgstr "Matomoでアクションスコープのディメンションを作成し、そのIDをここに入力してください。"
+
+msgid "Custom code"
+msgstr "カスタムコード"
+
+msgid "Custom dimensions"
+msgstr "カスタムディメンション"
+
+msgid "DOM completion"
+msgstr "DOM完了"
+
+msgid "DOM processing"
+msgstr "DOM処理"
+
+msgid "Delete the token"
+msgstr "トークンを削除"
+
+msgid "Dimension @id is already used."
+msgstr "ディメンション@idはすでに使用されています。"
+
+msgid "Dimension ID"
+msgstr "ディメンションID"
+
+msgid "Disable tracking"
+msgstr "トラッキングを無効にする"
+
+msgid "Do Not Track"
+msgstr "Do Not Track"
+
+msgid "Domains"
+msgstr "ドメイン"
+
+msgid "Domains of the same site"
+msgstr "同じサイトのドメイン"
+
+msgid "Drupal could not load @url. Check the URL and, with Tag Manager, that the container is published."
+msgstr "Drupalは@urlを読み込めませんでした。URLを確認してください。Tag Managerの場合は、コンテナが公開されていることも確認してください。"
+
+msgid "Drupal messages"
+msgstr "Drupalのメッセージ"
+
+msgid "Drupal sends page views to Matomo. No script, no cookie, nothing for ad blockers to block, but no downloads nor outlinks. Pages served by Varnish or a CDN are not counted."
+msgstr "DrupalがページビューをMatomoに送信します。スクリプトもCookieも使わないため、広告ブロッカーの影響を受けません。ただし、ダウンロードと外部リンクは記録されません。VarnishやCDNが配信したページも集計されません。"
+
+msgid "Drupal sends them to Matomo next to the browser, so that an ad blocker or a closed tab does not hide an order. Needs an auth token, in the Reports in Drupal tab."
+msgstr "ブラウザからの送信に加えて、DrupalからもMatomoに送信します。広告ブロッカーを使っている場合やタブが閉じられた場合でも、注文を記録できます。「Drupalでのレポート」タブの認証トークンが必要です。"
+
+msgid "Drupal sends them to Matomo next to the browser, so that an ad blocker or a closed tab does not hide an order. They join the visit of the browser. An order also sent by your container is counted once, unless Matomo anonymizes the order IDs. With a cookie banner, only for visitors who have accepted the cookies of Matomo. Needs the ID of the Matomo site."
+msgstr "ブラウザからの送信に加えて、DrupalからもMatomoに送信します。広告ブロッカーを使っている場合やタブが閉じられた場合でも、注文を記録できます。データはブラウザのビジットに統合されます。コンテナからも送信された注文は、Matomoが注文IDを匿名化していない限り、1回だけ集計されます。Cookieバナーがある場合は、MatomoのCookieに同意したビジターのみが対象です。MatomoのサイトIDが必要です。"
+
+msgid "Email address of logged in users, in the format of Google Ads enhanced conversions. This is personal data, even hashed: only use it in tags that wait for consent, and never in Matomo."
+msgstr "ログインユーザーのメールアドレスです。Google広告の拡張コンバージョンの形式で出力します。ハッシュ化していても個人データです。同意を待つタグでのみ使用し、Matomoでは絶対に使用しないでください。"
+
+msgid "Email and phone links"
+msgstr "メールと電話のリンク"
+
+msgid "Enter the URL of your Matomo instance."
+msgstr "MatomoインスタンスのURLを入力してください。"
+
+msgid "Enter the URL of your instance, choose a tracking method and enter its container or site ID on the <a href=\":settings\">settings page</a>."
+msgstr "<a href=\":settings\">設定ページ</a>でインスタンスのURLを入力し、トラッキング方法を選択して、そのコンテナまたはサイトIDを入力します。"
+
+msgid "Enter the auth token."
+msgstr "認証トークンを入力してください。"
+
+msgid "Enter the container to load."
+msgstr "読み込むコンテナを入力してください。"
+
+msgid "Enter the dimension ID."
+msgstr "ディメンションIDを入力してください。"
+
+msgid "Enter the site ID."
+msgstr "サイトIDを入力してください。"
+
+msgid "Event name"
+msgstr "イベント名"
+
+msgid "Events"
+msgstr "イベント"
+
+msgid "Exclusions"
+msgstr "除外"
+
+msgid "Exit rate"
+msgstr "離脱率"
+
+msgid "Expose Matomo configuration"
+msgstr "Matomoの設定をdataLayerに出力する"
+
+msgid "Expose page context"
+msgstr "ページのコンテキストをdataLayerに出力する"
+
+msgid "For your own tags."
+msgstr "独自のタグで使用します。"
+
+msgid "Form submissions"
+msgstr "フォームの送信"
+
+msgid "Heartbeat delay"
+msgstr "ハートビートの間隔"
+
+msgid "Heartbeat timer"
+msgstr "ハートビートタイマー"
+
+msgid "Identifies logged in users by a hash of their account ID."
+msgstr "アカウントIDのハッシュでログインユーザーを識別します。"
+
+msgid "Ignores visitors whose browser asks not to be tracked. Few browsers still offer this setting."
+msgstr "ブラウザでトラッキング拒否を設定しているビジターを記録しません。この設定が残っているブラウザはわずかです。"
+
+msgid "In Matomo Tag Manager, create a Data-Layer variable named after a key, such as page_type, then use it in your tags and triggers."
+msgstr "Matomo Tag Managerで、page_typeなどのキーを名前に指定したデータレイヤー変数を作成し、タグやトリガーで使用します。"
+
+msgid "In Matomo: Administration > Websites > Manage."
+msgstr "Matomoの「管理 > ウェブサイト > 管理」で確認できます。"
+
+msgid "JavaScript added right before trackPageView. An error in it stops the tracking, so check the console of your browser."
+msgstr "trackPageViewの直前に追加されるJavaScriptです。エラーがあるとトラッキングが停止するため、ブラウザのコンソールを確認してください。"
+
+msgid "Keyword, category and number of results of the core search pages and of Views pages with a full text filter, Search API included."
+msgstr "コアの検索ページと、全文検索フィルターのあるViewsページ（Search APIを含む）のキーワード、カテゴリ、検索結果数を記録します。"
+
+msgid "Last @days days"
+msgstr "過去@days日間"
+
+msgid "Last @days days, see the reports"
+msgstr "過去@days日間、レポートを見る"
+
+msgid "Loading the figures from Matomo…"
+msgstr "Matomoから数値を読み込んでいます…"
+
+msgid "Loads your container and fills its dataLayer. Tags, consent and goals are managed in Matomo."
+msgstr "コンテナを読み込み、そのdataLayerに値を入れます。タグ、同意、目標はMatomoで管理します。"
+
+msgid "Login status"
+msgstr "ログイン状態"
+
+msgid "Logins, logouts and registrations"
+msgstr "ログイン、ログアウト、ユーザー登録"
+
+msgid "Matomo Analytics and Matomo Tag Manager for Drupal, with a native dataLayer, site search, AI chatbot tracking and privacy options."
+msgstr "Matomo AnalyticsとMatomo Tag ManagerをDrupalで利用できます。ネイティブのdataLayer、サイト検索、AIチャットボットのトラッキング、プライバシー設定を備えています。"
+
+msgid "Matomo Site Kit Commerce tracks the products, carts, checkouts and orders of Drupal Commerce. It follows the tracking method of Matomo Site Kit and has one option, in the Measurement tab of its settings: to send carts and orders from the server, next to the browser. With Tag Manager, it fills the dataLayer with the ecommerce events of Google Analytics 4. With the other methods, it fills the ecommerce reports of Matomo: turn ecommerce on in the settings of the Matomo site."
+msgstr "Matomo Site Kit Commerceは、Drupal Commerceの商品、カート、チェックアウト、注文をトラッキングします。Matomo Site Kitのトラッキング方法に従い、オプションは1つだけです。設定の「計測」タブで、ブラウザからの送信に加えて、カートと注文をサーバーから送信できます。Tag Managerの場合は、Google Analytics 4のeコマースイベントをdataLayerに入れます。その他の方法の場合は、Matomoのeコマースレポートにデータが入ります。Matomoのサイト設定でeコマースを有効にしてください。"
+
+msgid "Matomo Site Kit connects this site to Matomo Analytics. It loads your Tag Manager container or the classic tracking code, or tracks visits from the server. It describes each page, and records site searches and AI chatbots."
+msgstr "Matomo Site KitはこのサイトをMatomo Analyticsに接続します。Tag Managerのコンテナまたは通常のトラッキングコードを読み込むか、サーバーからビジットを記録します。各ページの情報を渡し、サイト検索とAIチャットボットも記録します。"
+
+msgid "Matomo Tag Manager (recommended)"
+msgstr "Matomo Tag Manager（推奨）"
+
+msgid "Matomo URL"
+msgstr "MatomoのURL"
+
+msgid "Matomo did not answer. The reason is in the <a href=\":url\">recent log messages</a>."
+msgstr "Matomoから応答がありませんでした。原因は<a href=\":url\">最近のログメッセージ</a>で確認できます。"
+
+msgid "Matomo did not answer. The reason is in the log."
+msgstr "Matomoから応答がありませんでした。原因はログで確認できます。"
+
+msgid "Matomo key figures"
+msgstr "Matomoの主要指標"
+
+msgid "Matomo needs it to accept the IP address of your visitors. Create it with a user that has write access to the site."
+msgstr "MatomoがビジターのIPアドレスを受け入れるために必要です。サイトへの書き込み権限を持つユーザーで作成してください。"
+
+msgid "Matomo opt-out"
+msgstr "Matomoのオプトアウト"
+
+msgid "Matomo recommends 15 seconds."
+msgstr "Matomoの推奨値は15秒です。"
+
+msgid "Matomo refused the auth token for site @site."
+msgstr "サイト@siteの認証トークンがMatomoに拒否されました。"
+
+msgid "Measured address"
+msgstr "計測対象のアドレス"
+
+msgid "Measurement"
+msgstr "計測"
+
+msgid "Measures the time spent on the last page of a visit."
+msgstr "ビジットの最後のページでの滞在時間を計測します。"
+
+msgid "Needs the site ID and the auth token."
+msgstr "サイトIDと認証トークンが必要です。"
+
+msgid "Network"
+msgstr "ネットワーク"
+
+msgid "No custom dimension."
+msgstr "カスタムディメンションはありません。"
+
+msgid "No data for this period."
+msgstr "この期間のデータはありません。"
+
+msgid "No visit is sent to Matomo until you <a href=\":url\">enter the auth token</a>."
+msgstr "<a href=\":url\">認証トークンを入力</a>するまで、ビジットはMatomoに送信されません。"
+
+msgid "Not configured"
+msgstr "未設定"
+
+msgid "Not connected"
+msgstr "未接続"
+
+msgid "Nothing is sent to Matomo until you <a href=\":url\">choose a tracking method</a>."
+msgstr "<a href=\":url\">トラッキング方法を選択</a>するまで、Matomoには何も送信されません。"
+
+msgid "On load"
+msgstr "ロード時"
+
+msgid "One container can then serve several sites. The environment is set in settings.php, in $settings['matomo_site_kit.environment'], or announced by the hosting platform."
+msgstr "1つのコンテナを複数のサイトで使えるようになります。環境は、settings.phpの$settings['matomo_site_kit.environment']で設定するか、ホスティングプラットフォームから取得します。"
+
+msgid "One event on the page that follows: login, logout or sign_up."
+msgstr "操作後に表示されるページで、login、logout、sign_upのいずれかのイベントを1件送信します。"
+
+msgid "One event per click: click_email or click_phone. The address is not sent."
+msgstr "クリックごとにclick_emailまたはclick_phoneのイベントを1件送信します。メールアドレスや電話番号は送信されません。"
+
+msgid "One event per form that Drupal has accepted: webform_submit or contact_form_submit. Webforms submitted in Ajax are included."
+msgstr "Drupalが受け付けたフォームごとに、webform_submitまたはcontact_form_submitのイベントを1件送信します。Ajaxで送信されたWebformも対象です。"
+
+msgid "One event per message shown to visitors. Messages may hold what they typed, so their text only goes to the dataLayer."
+msgstr "ビジターに表示されたメッセージごとにイベントを1件送信します。メッセージにはビジターの入力内容が含まれることがあるため、本文はdataLayerにのみ渡されます。"
+
+msgid "One event per missing page, and per page that the visitor may not see. Without Tag Manager, the page title also holds its address and the page that links to it."
+msgstr "存在しないページと、ビジターに閲覧権限がないページごとにイベントを1件送信します。Tag Managerを使わない場合は、ページタイトルにもそのアドレスとリンク元のページが入ります。"
+
+msgid "One path per line, * is a wildcard. Administration pages and one-time login links are never tracked."
+msgstr "1行に1つのパスを入力します。*はワイルドカードです。管理画面のページとワンタイムログインリンクは常にトラッキングの対象外です。"
+
+msgid "One per line, such as www.example.com or *.example.com. Visits continue from one domain to the other, and their links are not outlinks."
+msgstr "www.example.comや*.example.comのように、1行に1つ入力します。ドメイン間を移動してもビジットは継続し、相互のリンクは外部リンクとして扱われません。"
+
+msgid "Open Matomo"
+msgstr "Matomoを開く"
+
+msgid "Page context"
+msgstr "ページのコンテキスト"
+
+msgid "Page performance"
+msgstr "ページのパフォーマンス"
+
+msgid "Page type"
+msgstr "ページの種類"
+
+msgid "Page views"
+msgstr "ページビュー"
+
+msgid "Parent of a term page"
+msgstr "タームページの親"
+
+msgid "Paths"
+msgstr "パス"
+
+msgid "Paths that are not tracked"
+msgstr "トラッキングしないパス"
+
+msgid "Place the opt-out block"
+msgstr "オプトアウトブロックを配置"
+
+msgid "Placing blocks"
+msgstr "ブロックの配置"
+
+msgid "Privacy"
+msgstr "プライバシー"
+
+msgid "Publication date"
+msgstr "公開日"
+
+msgid "Pushed on every page before the container starts, with one key per vocabulary. Send the values to custom dimensions from the container."
+msgstr "コンテナの起動前に、すべてのページでプッシュします。ボキャブラリーごとに1つのキーがあります。コンテナから値をカスタムディメンションに送信してください。"
+
+msgid "Pushed when a form is sent, never with what visitors typed. Forms submitted in Ajax are not included."
+msgstr "フォームの送信時にプッシュします。ビジターの入力内容は含まれません。Ajaxで送信されたフォームは対象外です。"
+
+msgid "Pushes a cmp_consent_granted or cmp_consent_denied event on each page, and when the choice changes."
+msgstr "各ページの表示時と選択の変更時に、cmp_consent_grantedまたはcmp_consent_deniedイベントをプッシュします。"
+
+msgid "Reading reports"
+msgstr "レポートの閲覧"
+
+msgid "Records the pages ChatGPT, Claude, Perplexity, Gemini or Mistral read to answer their users, cached pages included. Needs Matomo 5.7 or later."
+msgstr "ChatGPT、Claude、Perplexity、Gemini、Mistralがユーザーに回答するために読んだページを、キャッシュされたページも含めて記録します。Matomo 5.7以降が必要です。"
+
+msgid "Reports in Drupal"
+msgstr "Drupalでのレポート"
+
+msgid "Reports use the site ID and the auth token of the connection."
+msgstr "レポートには、接続に設定したサイトIDと認証トークンが使われます。"
+
+msgid "Roles that are not tracked"
+msgstr "トラッキングしない役割"
+
+msgid "Roles, when User ID is on"
+msgstr "役割（ユーザーIDが有効な場合）"
+
+msgid "See the figures of the whole site in Reports and those of each content."
+msgstr "「レポート」でサイト全体の数値を、各コンテンツでそのコンテンツの数値を閲覧できます。"
+
+msgid "See the reports"
+msgstr "レポートを見る"
+
+msgid "Select the value of dimension @id."
+msgstr "ディメンション@idの値を選択してください。"
+
+msgid "Send carts and orders from the server"
+msgstr "カートと注文をサーバーから送信する"
+
+msgid "Send site search to"
+msgstr "サイト検索の送信先"
+
+msgid "Sends nothing to Matomo and keeps your settings. Reports and annotations still work."
+msgstr "Matomoには何も送信せず、設定は保持します。レポートとアノテーションは引き続き機能します。"
+
+msgid "Server"
+msgstr "サーバー"
+
+msgid "Server-side (PHP)"
+msgstr "サーバーサイド（PHP）"
+
+msgid "Server-side tracking, site @site"
+msgstr "サーバーサイドトラッキング、サイト@site"
+
+msgid "Shared with Google Tag Manager. Matomo reads it when the container starts. For later events, turn on \"Actively synchronise from the Google Tag Manager data layer\" in the container."
+msgstr "Google Tag Managerと共有します。Matomoはコンテナの起動時に読み取ります。それ以降のイベントも読み取るには、コンテナで「Google タグマネージャーのデータレイヤーから積極的に同期する」を有効にしてください。"
+
+msgid "Show the introduction text"
+msgstr "説明文を表示する"
+
+msgid "Shows Matomo figures in Reports and on each content. Create it with a user that only has view access."
+msgstr "「レポート」と各コンテンツにMatomoの数値を表示します。閲覧権限のみを持つユーザーで作成してください。"
+
+msgid "Site ID"
+msgstr "サイトID"
+
+msgid "Site search"
+msgstr "サイト検索"
+
+msgid "Site whose figures are shown. With Tag Manager, it is also used to track AI chatbots and is read in the container when left empty."
+msgstr "数値を表示するサイトです。Tag Managerの場合はAIチャットボットのトラッキングにも使われ、空欄のときはコンテナから読み取ります。"
+
+msgid "Statistics"
+msgstr "統計"
+
+msgid "Statistics of %title"
+msgstr "%titleの統計"
+
+msgid "Tag Manager container @container"
+msgstr "Tag Managerコンテナ@container"
+
+msgid "Test the connection"
+msgstr "接続をテスト"
+
+msgid "The \"Matomo opt-out\" block goes on your privacy page. The \"Matomo key figures\" block goes on a dashboard, only users who may view Matomo reports see it."
+msgstr "「Matomoのオプトアウト」ブロックはプライバシーポリシーのページに配置します。「Matomoの主要指標」ブロックはダッシュボードに配置します。Matomoレポートの閲覧権限を持つユーザーにのみ表示されます。"
+
+msgid "The Matomo Analytics module also adds a tracking code. Uninstall it."
+msgstr "Matomo Analyticsモジュールもトラッキングコードを追加しています。アンインストールしてください。"
+
+msgid "The Matomo tracker (recommended)"
+msgstr "Matomoトラッカー（推奨）"
+
+msgid "The auth token of the previous Matomo instance was deleted. Enter one for this instance."
+msgstr "以前のMatomoインスタンスの認証トークンを削除しました。このインスタンスの認証トークンを入力してください。"
+
+msgid "The auth token was deleted from Drupal. Revoke it in Matomo if nothing else uses it."
+msgstr "認証トークンをDrupalから削除しました。ほかで使用していない場合は、Matomoで失効させてください。"
+
+msgid "The container belongs to site @container, but reports use site @site."
+msgstr "コンテナはサイト@containerのものですが、レポートはサイト@siteを使用しています。"
+
+msgid "The dataLayer"
+msgstr "dataLayer"
+
+msgid "The dataLayer of Matomo Tag Manager."
+msgstr "Matomo Tag ManagerのdataLayerです。"
+
+msgid "The settings of the Matomo Analytics module were copied. Uninstall it, then <a href=\":url\">choose a tracking method in Matomo Site Kit</a>."
+msgstr "Matomo Analyticsモジュールの設定をコピーしました。このモジュールをアンインストールしてから、<a href=\":url\">Matomo Site Kitでトラッキング方法を選択</a>してください。"
+
+msgid "The site ID, @site, was read in the container."
+msgstr "サイトID（@site）をコンテナから読み取りました。"
+
+msgid "The token is set in settings.php."
+msgstr "トークンはsettings.phpで設定されています。"
+
+msgid "Top events"
+msgstr "上位のイベント"
+
+msgid "Top pages"
+msgstr "上位のページ"
+
+msgid "Track without cookies"
+msgstr "Cookieを使わずにトラッキングする"
+
+msgid "Track without waiting for consent"
+msgstr "同意を待たずにトラッキングする"
+
+msgid "Tracking is off"
+msgstr "トラッキングは無効です"
+
+msgid "Tracking method"
+msgstr "トラッキング方法"
+
+msgid "Tracks Drupal Commerce in Matomo: products, carts, checkout and orders."
+msgstr "Drupal Commerceの商品、カート、チェックアウト、注文をMatomoでトラッキングします。"
+
+msgid "Tracks page views, downloads and outlinks without a container."
+msgstr "コンテナを使わずに、ページビュー、ダウンロード、外部リンクを記録します。"
+
+msgid "Transfer"
+msgstr "転送"
+
+msgid "Update date"
+msgstr "更新日"
+
+msgid "Use user_id in the Matomo Configuration variable of the container."
+msgstr "コンテナの「Matomo の設定」変数でuser_idを使用してください。"
+
+msgid "User-provided data"
+msgstr "ユーザー提供データ"
+
+msgid "Using the dataLayer"
+msgstr "dataLayerの使い方"
+
+msgid "View Matomo reports"
+msgstr "Matomoレポートの閲覧"
+
+msgid "Visitors object to tracking with the \"Matomo opt-out\" block. Place it on your privacy page."
+msgstr "ビジターは「Matomoのオプトアウト」ブロックでトラッキングを拒否できます。プライバシーポリシーのページに配置してください。"
+
+msgid "Visits"
+msgstr "ビジット"
+
+msgid "Visits and page views per day"
+msgstr "1日ごとのビジットとページビュー"
+
+msgid "Visits may be counted twice"
+msgstr "ビジットが二重に集計される可能性があります"
+
+msgid "Visits overview"
+msgstr "ビジットの概観"
+
+msgid "Visits per channel"
+msgstr "チャネル別のビジット"
+
+msgid "Visits, channels and most viewed pages."
+msgstr "ビジット、チャネル、閲覧数の多いページを表示します。"
+
+msgid "Vocabulary of a term page"
+msgstr "タームページのボキャブラリー"
+
+msgid "Vocabulary: @label"
+msgstr "ボキャブラリー：@label"
+
+msgid "Wait for consent to set cookies"
+msgstr "同意を得てからCookieを設定する"
+
+msgid "Wait for consent to track"
+msgstr "同意を得てからトラッキングする"
+
+msgid "Webforms and contact forms"
+msgstr "Webformとコンタクトフォーム"
+
+msgid "With an auth token, figures appear in <a href=\":report\">Reports</a> and in the Statistics tab of each content."
+msgstr "認証トークンを設定すると、<a href=\":report\">レポート</a>と各コンテンツの「統計」タブに数値が表示されます。"
+
+msgid "Without a site ID, the auth token was not tested."
+msgstr "サイトIDがないため、認証トークンはテストされませんでした。"
+
+msgid "Without an auth token for this instance, the access to the site was not tested."
+msgstr "このインスタンスの認証トークンがないため、サイトへのアクセスはテストされませんでした。"
+
+msgid "Write JavaScript that runs on every tracked page. Give it to people who may already change the code of the site."
+msgstr "トラッキング対象のすべてのページで実行されるJavaScriptを記述できます。すでにサイトのコードを変更できるユーザーにのみ付与してください。"
+
+msgid "not found"
+msgstr "見つかりません"
+
+msgid "seconds"
+msgstr "秒"

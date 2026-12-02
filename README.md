@@ -51,6 +51,9 @@ Submit bug reports and feature suggestions, or track changes in the
   hashed User ID, excluded roles and paths.
 - **Fast**: one inline script of less than 1 kB before the container, early
   connection to Matomo, and pages that stay in the Drupal caches.
+- **12 languages**: Arabic, Chinese (simplified and traditional), Dutch,
+  English, French, German, Italian, Japanese, Polish, Portuguese and Spanish.
+  Drupal imports them with its other translations.
 
 
 ## Requirements

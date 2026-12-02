@@ -1,0 +1,618 @@
+# Polish translation of Matomo Site Kit
+msgid ""
+msgstr ""
+"Project-Id-Version: Matomo Site Kit (1.0.x)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=((n==1)?(0):((((n%10)>=2)&&((n%10)<=4)&&(((n%100)<10)||((n%100)>=20)))?(1):2));\n"
+
+msgid "403 and 404 pages"
+msgstr "Strony 403 i 404"
+
+msgid "<a href=\":url\">Connect your Matomo instance</a> to start tracking."
+msgstr "Aby rozpocząć pomiar, należy <a href=\":url\">połączyć instancję Matomo</a>."
+
+msgid "@url is available."
+msgstr "Adres @url jest dostępny."
+
+msgid "A token is saved. Enter a new one to replace it."
+msgstr "Token jest zapisany. Aby go zastąpić, należy podać nowy."
+
+msgid "AI chatbots"
+msgstr "Chatboty AI"
+
+msgid "Accounts"
+msgstr "Konta"
+
+msgid "Acquisition"
+msgstr "Pozyskiwanie"
+
+msgid "Add a dimension"
+msgstr "Dodaj wymiar"
+
+msgid "Add a site ID and an auth token in the <a href=\":url\">Matomo Site Kit settings</a> to see your reports here."
+msgstr "Aby zobaczyć tu raporty, należy podać ID witryny i token uwierzytelniający w <a href=\":url\">ustawieniach Matomo Site Kit</a>."
+
+msgid "Add custom code to the Matomo tracking code"
+msgstr "Dodawanie własnego kodu do kodu śledzącego Matomo"
+
+msgid "Address of your Matomo On-Premise or Matomo Cloud instance."
+msgstr "Adres instancji Matomo On-Premise lub Matomo Cloud."
+
+msgid "Administer Matomo Site Kit"
+msgstr "Administrowanie Matomo Site Kit"
+
+msgid "Annotate the Matomo graphs when this content is published"
+msgstr "Dodaj adnotację do wykresów Matomo po opublikowaniu tej treści"
+
+msgid "Annotations"
+msgstr "Adnotacje"
+
+msgid "Auth token"
+msgstr "Token uwierzytelniający"
+
+msgid "Auth token missing"
+msgstr "Brak tokenu uwierzytelniającego"
+
+msgid "Automatic (@choice)"
+msgstr "Automatycznie (@choice)"
+
+msgid "Available values: {content_type}, {title}, {url}, {author}."
+msgstr "Dostępne wartości: {content_type}, {title}, {url}, {author}."
+
+msgid "Average page load time per day"
+msgstr "Średni czas ładowania strony dziennie"
+
+msgid "Average time on page"
+msgstr "Średni czas na stronie"
+
+msgid "Average visit duration"
+msgstr "Średni czas trwania odwiedzin"
+
+msgid "Bounce rate"
+msgstr "Współczynnik rezygnacji"
+
+msgid "Calling Matomo…"
+msgstr "Łączenie z Matomo…"
+
+msgid "Calls _paq.push([\"trackSiteSearch\"]) once the container has started its tracker. Fills the Site Search reports without any tag. To avoid a page view next to each search, block your page view tag when page_type is \"search\"."
+msgstr "Wywołuje _paq.push([\"trackSiteSearch\"]), gdy kontener uruchomi swój tracker. Wypełnia raporty „Wyszukiwarka” bez żadnego tagu. Aby obok wyszukiwania nie powstawała odsłona, należy zablokować tag odsłony, gdy page_type ma wartość \"search\"."
+
+msgid "Change the Matomo instance and the scripts loaded on every page."
+msgstr "Zmiana instancji Matomo i skryptów ładowanych na każdej stronie."
+
+msgid "Choice of your banner that applies to Matomo."
+msgstr "Opcja banera, która dotyczy Matomo."
+
+msgid "Classic tracking code"
+msgstr "Klasyczny kod śledzący"
+
+msgid "Classic tracking code, site @site"
+msgstr "Klasyczny kod śledzący, witryna @site"
+
+msgid "Confirmations"
+msgstr "Potwierdzenia"
+
+msgid "Connect Matomo, choose the tracking method and configure the dataLayer."
+msgstr "Połączenie z Matomo, wybór metody pomiaru i konfiguracja dataLayer."
+
+msgid "Connected"
+msgstr "Połączono"
+
+msgid "Connected to the Matomo site %name."
+msgstr "Połączono z witryną Matomo %name."
+
+msgid "Connecting Matomo"
+msgstr "Połączenie z Matomo"
+
+msgid "Connection"
+msgstr "Połączenie"
+
+msgid "Consent"
+msgstr "Zgoda"
+
+msgid "Contact links"
+msgstr "Linki kontaktowe"
+
+msgid "Container"
+msgstr "Kontener"
+
+msgid "Container ID, script URL or the whole embed code. Paste the code of a staging environment to load that environment."
+msgstr "ID kontenera, adres URL skryptu lub cały kod do osadzenia. Aby załadować środowisko testowe, należy wkleić jego kod."
+
+msgid "Content path"
+msgstr "Ścieżka zawartości"
+
+msgid "Content title"
+msgstr "Tytuł zawartości"
+
+msgid "Cookie banner"
+msgstr "Baner cookie"
+
+msgid "Create action scope dimensions in Matomo, then enter their ID here."
+msgstr "W Matomo należy utworzyć wymiary o zasięgu akcji, a następnie podać tu ich ID."
+
+msgid "Custom code"
+msgstr "Własny kod"
+
+msgid "Custom dimensions"
+msgstr "Wymiary niestandardowe"
+
+msgid "DOM completion"
+msgstr "Ukończenie DOM"
+
+msgid "DOM processing"
+msgstr "Przetwarzanie DOM"
+
+msgid "Delete the token"
+msgstr "Usuń token"
+
+msgid "Dimension @id is already used."
+msgstr "Wymiar @id jest już używany."
+
+msgid "Dimension ID"
+msgstr "ID wymiaru"
+
+msgid "Disable tracking"
+msgstr "Wyłącz pomiar"
+
+msgid "Do Not Track"
+msgstr "Do Not Track"
+
+msgid "Domains"
+msgstr "Domeny"
+
+msgid "Domains of the same site"
+msgstr "Domeny tej samej witryny"
+
+msgid "Drupal could not load @url. Check the URL and, with Tag Manager, that the container is published."
+msgstr "Drupal nie mógł wczytać @url. Należy sprawdzić adres URL, a w przypadku Tag Managera także to, czy kontener jest opublikowany."
+
+msgid "Drupal messages"
+msgstr "Komunikaty Drupala"
+
+msgid "Drupal sends page views to Matomo. No script, no cookie, nothing for ad blockers to block, but no downloads nor outlinks. Pages served by Varnish or a CDN are not counted."
+msgstr "Drupal wysyła odsłony do Matomo. Bez skryptu i plików cookie blokery reklam nie mają czego blokować, ale nie są mierzone pobrania ani linki zewnętrzne. Strony serwowane przez Varnish lub CDN nie są liczone."
+
+msgid "Drupal sends them to Matomo next to the browser, so that an ad blocker or a closed tab does not hide an order. Needs an auth token, in the Reports in Drupal tab."
+msgstr "Drupal wysyła je do Matomo równolegle z przeglądarką, dzięki czemu bloker reklam lub zamknięta karta nie ukryje zamówienia. Wymaga tokenu uwierzytelniającego w zakładce „Raporty w Drupalu”."
+
+msgid "Drupal sends them to Matomo next to the browser, so that an ad blocker or a closed tab does not hide an order. They join the visit of the browser. An order also sent by your container is counted once, unless Matomo anonymizes the order IDs. With a cookie banner, only for visitors who have accepted the cookies of Matomo. Needs the ID of the Matomo site."
+msgstr "Drupal wysyła je do Matomo równolegle z przeglądarką, dzięki czemu bloker reklam lub zamknięta karta nie ukryje zamówienia. Są dołączane do odwiedzin zarejestrowanych przez przeglądarkę. Zamówienie wysłane również przez kontener jest liczone raz, chyba że Matomo anonimizuje ID zamówień. Z banerem cookie dotyczy to tylko odwiedzających, którzy zaakceptowali pliki cookie Matomo. Wymaga ID witryny w Matomo."
+
+msgid "Email address of logged in users, in the format of Google Ads enhanced conversions. This is personal data, even hashed: only use it in tags that wait for consent, and never in Matomo."
+msgstr "Adres e-mail zalogowanych użytkowników w formacie konwersji rozszerzonych Google Ads. To dane osobowe, nawet w postaci skrótu: należy ich używać tylko w tagach, które czekają na zgodę, i nigdy w Matomo."
+
+msgid "Email and phone links"
+msgstr "Linki e-mail i telefoniczne"
+
+msgid "Enter the URL of your Matomo instance."
+msgstr "Należy podać adres URL instancji Matomo."
+
+msgid "Enter the URL of your instance, choose a tracking method and enter its container or site ID on the <a href=\":settings\">settings page</a>."
+msgstr "Na <a href=\":settings\">stronie ustawień</a> należy podać adres URL instancji, wybrać metodę pomiaru i wpisać kontener lub ID witryny."
+
+msgid "Enter the auth token."
+msgstr "Należy podać token uwierzytelniający."
+
+msgid "Enter the container to load."
+msgstr "Należy podać kontener do załadowania."
+
+msgid "Enter the dimension ID."
+msgstr "Należy podać ID wymiaru."
+
+msgid "Enter the site ID."
+msgstr "Należy podać ID witryny."
+
+msgid "Event name"
+msgstr "Nazwa zdarzenia"
+
+msgid "Events"
+msgstr "Zdarzenia"
+
+msgid "Exclusions"
+msgstr "Wykluczenia"
+
+msgid "Exit rate"
+msgstr "Współczynnik wyjść"
+
+msgid "Expose Matomo configuration"
+msgstr "Udostępnij konfigurację Matomo"
+
+msgid "Expose page context"
+msgstr "Udostępnij kontekst strony"
+
+msgid "For your own tags."
+msgstr "Dla własnych tagów."
+
+msgid "Form submissions"
+msgstr "Wysłania formularzy"
+
+msgid "Heartbeat delay"
+msgstr "Interwał heartbeat"
+
+msgid "Heartbeat timer"
+msgstr "Licznik heartbeat"
+
+msgid "Identifies logged in users by a hash of their account ID."
+msgstr "Identyfikuje zalogowanych użytkowników za pomocą skrótu ID ich konta."
+
+msgid "Ignores visitors whose browser asks not to be tracked. Few browsers still offer this setting."
+msgstr "Pomija odwiedzających, których przeglądarka prosi o nieśledzenie. Niewiele przeglądarek nadal oferuje to ustawienie."
+
+msgid "In Matomo Tag Manager, create a Data-Layer variable named after a key, such as page_type, then use it in your tags and triggers."
+msgstr "W Matomo Tag Manager należy utworzyć zmienną „Warstwa Danych” o nazwie klucza, np. page_type, a następnie użyć jej w tagach i wyzwalaczach."
+
+msgid "In Matomo: Administration > Websites > Manage."
+msgstr "W Matomo: Ustawienia > Serwisy internetowe > Zarządzaj."
+
+msgid "JavaScript added right before trackPageView. An error in it stops the tracking, so check the console of your browser."
+msgstr "JavaScript dodawany tuż przed trackPageView. Błąd w tym kodzie zatrzymuje pomiar, dlatego warto sprawdzić konsolę przeglądarki."
+
+msgid "Keyword, category and number of results of the core search pages and of Views pages with a full text filter, Search API included."
+msgstr "Słowo kluczowe, kategoria i liczba wyników stron wyszukiwania z rdzenia Drupala oraz stron Views z filtrem pełnotekstowym, w tym Search API."
+
+msgid "Last @days days"
+msgstr "Ostatnie @days dni"
+
+msgid "Last @days days, see the reports"
+msgstr "Ostatnie @days dni, zobacz raporty"
+
+msgid "Loading the figures from Matomo…"
+msgstr "Wczytywanie danych z Matomo…"
+
+msgid "Loads your container and fills its dataLayer. Tags, consent and goals are managed in Matomo."
+msgstr "Ładuje kontener i wypełnia jego dataLayer. Tagami, zgodą i celami zarządza się w Matomo."
+
+msgid "Login status"
+msgstr "Status zalogowania"
+
+msgid "Logins, logouts and registrations"
+msgstr "Logowania, wylogowania i rejestracje"
+
+msgid "Matomo Analytics and Matomo Tag Manager for Drupal, with a native dataLayer, site search, AI chatbot tracking and privacy options."
+msgstr "Matomo Analytics i Matomo Tag Manager dla Drupala, z natywnym dataLayer, pomiarem wyszukiwarki i chatbotów AI oraz opcjami prywatności."
+
+msgid "Matomo Site Kit Commerce tracks the products, carts, checkouts and orders of Drupal Commerce. It follows the tracking method of Matomo Site Kit and has one option, in the Measurement tab of its settings: to send carts and orders from the server, next to the browser. With Tag Manager, it fills the dataLayer with the ecommerce events of Google Analytics 4. With the other methods, it fills the ecommerce reports of Matomo: turn ecommerce on in the settings of the Matomo site."
+msgstr "Matomo Site Kit Commerce mierzy produkty, koszyki, finalizację zakupu i zamówienia w Drupal Commerce. Korzysta z metody pomiaru wybranej w Matomo Site Kit i ma jedną opcję, w zakładce „Pomiar” jego ustawień: wysyłanie koszyków i zamówień z serwera, równolegle z przeglądarką. Z Tag Managerem wypełnia dataLayer zdarzeniami e-commerce Google Analytics 4. Z pozostałymi metodami wypełnia raporty e-commerce Matomo: e-commerce należy włączyć w ustawieniach witryny w Matomo."
+
+msgid "Matomo Site Kit connects this site to Matomo Analytics. It loads your Tag Manager container or the classic tracking code, or tracks visits from the server. It describes each page, and records site searches and AI chatbots."
+msgstr "Matomo Site Kit łączy tę witrynę z Matomo Analytics. Ładuje kontener Tag Managera lub klasyczny kod śledzący albo mierzy odwiedziny z serwera. Opisuje każdą stronę oraz rejestruje wyszukiwania w serwisie i chatboty AI."
+
+msgid "Matomo Tag Manager (recommended)"
+msgstr "Matomo Tag Manager (zalecane)"
+
+msgid "Matomo URL"
+msgstr "Adres URL Matomo"
+
+msgid "Matomo did not answer. The reason is in the <a href=\":url\">recent log messages</a>."
+msgstr "Matomo nie odpowiada. Przyczynę podają <a href=\":url\">ostatnie wpisy dziennika</a>."
+
+msgid "Matomo did not answer. The reason is in the log."
+msgstr "Matomo nie odpowiada. Przyczynę podaje dziennik."
+
+msgid "Matomo key figures"
+msgstr "Najważniejsze dane z Matomo"
+
+msgid "Matomo needs it to accept the IP address of your visitors. Create it with a user that has write access to the site."
+msgstr "Matomo potrzebuje go, aby przyjąć adres IP odwiedzających. Należy go utworzyć na koncie użytkownika z prawem zapisu do witryny."
+
+msgid "Matomo opt-out"
+msgstr "Sprzeciw (opt-out) Matomo"
+
+msgid "Matomo recommends 15 seconds."
+msgstr "Matomo zaleca 15 sekund."
+
+msgid "Matomo refused the auth token for site @site."
+msgstr "Matomo odrzuciło token uwierzytelniający dla witryny @site."
+
+msgid "Measured address"
+msgstr "Mierzony adres"
+
+msgid "Measurement"
+msgstr "Pomiar"
+
+msgid "Measures the time spent on the last page of a visit."
+msgstr "Mierzy czas spędzony na ostatniej stronie odwiedzin."
+
+msgid "Needs the site ID and the auth token."
+msgstr "Wymaga ID witryny i tokenu uwierzytelniającego."
+
+msgid "Network"
+msgstr "Sieć"
+
+msgid "No custom dimension."
+msgstr "Brak wymiarów niestandardowych."
+
+msgid "No data for this period."
+msgstr "Brak danych dla tego okresu."
+
+msgid "No visit is sent to Matomo until you <a href=\":url\">enter the auth token</a>."
+msgstr "Odwiedziny nie będą wysyłane do Matomo, dopóki nie zostanie <a href=\":url\">podany token uwierzytelniający</a>."
+
+msgid "Not configured"
+msgstr "Nie skonfigurowano"
+
+msgid "Not connected"
+msgstr "Brak połączenia"
+
+msgid "Nothing is sent to Matomo until you <a href=\":url\">choose a tracking method</a>."
+msgstr "Nic nie będzie wysyłane do Matomo, dopóki nie zostanie <a href=\":url\">wybrana metoda pomiaru</a>."
+
+msgid "On load"
+msgstr "onLoad"
+
+msgid "One container can then serve several sites. The environment is set in settings.php, in $settings['matomo_site_kit.environment'], or announced by the hosting platform."
+msgstr "Jeden kontener może wtedy obsługiwać kilka witryn. Środowisko jest ustawione w settings.php, w $settings['matomo_site_kit.environment'], albo podaje je platforma hostingowa."
+
+msgid "One event on the page that follows: login, logout or sign_up."
+msgstr "Jedno zdarzenie na następnej stronie: login, logout lub sign_up."
+
+msgid "One event per click: click_email or click_phone. The address is not sent."
+msgstr "Jedno zdarzenie na kliknięcie: click_email lub click_phone. Adres nie jest wysyłany."
+
+msgid "One event per form that Drupal has accepted: webform_submit or contact_form_submit. Webforms submitted in Ajax are included."
+msgstr "Jedno zdarzenie na każdy formularz przyjęty przez Drupala: webform_submit lub contact_form_submit. Dotyczy to także formularzy Webform wysyłanych przez Ajax."
+
+msgid "One event per message shown to visitors. Messages may hold what they typed, so their text only goes to the dataLayer."
+msgstr "Jedno zdarzenie na każdy komunikat wyświetlony odwiedzającym. Komunikaty mogą zawierać wpisane przez nich dane, dlatego ich treść trafia tylko do dataLayer."
+
+msgid "One event per missing page, and per page that the visitor may not see. Without Tag Manager, the page title also holds its address and the page that links to it."
+msgstr "Jedno zdarzenie na każdą brakującą stronę i każdą stronę, do której odwiedzający nie ma dostępu. Bez Tag Managera tytuł strony zawiera też jej adres i stronę, która do niej prowadzi."
+
+msgid "One path per line, * is a wildcard. Administration pages and one-time login links are never tracked."
+msgstr "Jedna ścieżka w wierszu, * jest symbolem wieloznacznym. Strony administracyjne i jednorazowe linki logowania nigdy nie są mierzone."
+
+msgid "One per line, such as www.example.com or *.example.com. Visits continue from one domain to the other, and their links are not outlinks."
+msgstr "Jedna w wierszu, np. www.example.com lub *.example.com. Odwiedziny są kontynuowane między domenami, a linki między nimi nie są linkami zewnętrznymi."
+
+msgid "Open Matomo"
+msgstr "Otwórz Matomo"
+
+msgid "Page context"
+msgstr "Kontekst strony"
+
+msgid "Page performance"
+msgstr "Wydajność strony"
+
+msgid "Page type"
+msgstr "Typ strony"
+
+msgid "Page views"
+msgstr "Odsłony"
+
+msgid "Parent of a term page"
+msgstr "Termin nadrzędny strony terminu"
+
+msgid "Paths"
+msgstr "Ścieżki"
+
+msgid "Paths that are not tracked"
+msgstr "Ścieżki wyłączone z pomiaru"
+
+msgid "Place the opt-out block"
+msgstr "Umieść blok sprzeciwu"
+
+msgid "Placing blocks"
+msgstr "Umieszczanie bloków"
+
+msgid "Privacy"
+msgstr "Prywatność"
+
+msgid "Publication date"
+msgstr "Data publikacji"
+
+msgid "Pushed on every page before the container starts, with one key per vocabulary. Send the values to custom dimensions from the container."
+msgstr "Przekazywany na każdej stronie przed uruchomieniem kontenera, z jednym kluczem na słownik. Wartości można wysyłać do wymiarów niestandardowych z poziomu kontenera."
+
+msgid "Pushed when a form is sent, never with what visitors typed. Forms submitted in Ajax are not included."
+msgstr "Przekazywane po wysłaniu formularza, nigdy z danymi wpisanymi przez odwiedzających. Nie dotyczy formularzy wysyłanych przez Ajax."
+
+msgid "Pushes a cmp_consent_granted or cmp_consent_denied event on each page, and when the choice changes."
+msgstr "Przekazuje zdarzenie cmp_consent_granted lub cmp_consent_denied na każdej stronie oraz po zmianie wyboru."
+
+msgid "Reading reports"
+msgstr "Przeglądanie raportów"
+
+msgid "Records the pages ChatGPT, Claude, Perplexity, Gemini or Mistral read to answer their users, cached pages included. Needs Matomo 5.7 or later."
+msgstr "Rejestruje strony, które ChatGPT, Claude, Perplexity, Gemini lub Mistral czytają, aby odpowiedzieć swoim użytkownikom, w tym strony z cache. Wymaga Matomo 5.7 lub nowszego."
+
+msgid "Reports in Drupal"
+msgstr "Raporty w Drupalu"
+
+msgid "Reports use the site ID and the auth token of the connection."
+msgstr "Raporty używają ID witryny i tokenu uwierzytelniającego podanych dla połączenia."
+
+msgid "Roles that are not tracked"
+msgstr "Role wyłączone z pomiaru"
+
+msgid "Roles, when User ID is on"
+msgstr "Role, gdy opcja „ID użytkownika” jest włączona"
+
+msgid "See the figures of the whole site in Reports and those of each content."
+msgstr "Wgląd w dane całej witryny w menu „Raporty” oraz w dane każdej treści."
+
+msgid "See the reports"
+msgstr "Zobacz raporty"
+
+msgid "Select the value of dimension @id."
+msgstr "Należy wybrać wartość wymiaru @id."
+
+msgid "Send carts and orders from the server"
+msgstr "Wysyłaj koszyki i zamówienia z serwera"
+
+msgid "Send site search to"
+msgstr "Gdzie wysyłać wyszukiwania"
+
+msgid "Sends nothing to Matomo and keeps your settings. Reports and annotations still work."
+msgstr "Nic nie jest wysyłane do Matomo, a ustawienia zostają zachowane. Raporty i adnotacje nadal działają."
+
+msgid "Server"
+msgstr "Serwer"
+
+msgid "Server-side (PHP)"
+msgstr "Po stronie serwera (PHP)"
+
+msgid "Server-side tracking, site @site"
+msgstr "Pomiar po stronie serwera, witryna @site"
+
+msgid "Shared with Google Tag Manager. Matomo reads it when the container starts. For later events, turn on \"Actively synchronise from the Google Tag Manager data layer\" in the container."
+msgstr "Wspólny z Google Tag Managerem. Matomo odczytuje go przy uruchomieniu kontenera. Aby przekazywać późniejsze zdarzenia, należy włączyć w kontenerze opcję „Actively synchronise from the Google Tag Manager data layer”."
+
+msgid "Show the introduction text"
+msgstr "Pokaż tekst wprowadzający"
+
+msgid "Shows Matomo figures in Reports and on each content. Create it with a user that only has view access."
+msgstr "Pokazuje dane z Matomo w menu „Raporty” i przy każdej treści. Należy go utworzyć na koncie użytkownika, który ma tylko prawo do wyświetlania."
+
+msgid "Site ID"
+msgstr "ID witryny"
+
+msgid "Site search"
+msgstr "Wyszukiwarka w serwisie"
+
+msgid "Site whose figures are shown. With Tag Manager, it is also used to track AI chatbots and is read in the container when left empty."
+msgstr "Witryna, której dane są wyświetlane. W przypadku Tag Managera służy też do pomiaru chatbotów AI, a gdy pole jest puste, ID jest odczytywane z kontenera."
+
+msgid "Statistics"
+msgstr "Statystyki"
+
+msgid "Statistics of %title"
+msgstr "Statystyki: %title"
+
+msgid "Tag Manager container @container"
+msgstr "Kontener Tag Managera @container"
+
+msgid "Test the connection"
+msgstr "Przetestuj połączenie"
+
+msgid "The \"Matomo opt-out\" block goes on your privacy page. The \"Matomo key figures\" block goes on a dashboard, only users who may view Matomo reports see it."
+msgstr "Blok „Sprzeciw (opt-out) Matomo” należy umieścić na stronie polityki prywatności. Blok „Najważniejsze dane z Matomo” jest przeznaczony na pulpit, widzą go tylko użytkownicy z prawem do przeglądania raportów Matomo."
+
+msgid "The Matomo Analytics module also adds a tracking code. Uninstall it."
+msgstr "Moduł Matomo Analytics również dodaje kod śledzący. Należy go odinstalować."
+
+msgid "The Matomo tracker (recommended)"
+msgstr "Tracker Matomo (zalecane)"
+
+msgid "The auth token of the previous Matomo instance was deleted. Enter one for this instance."
+msgstr "Token uwierzytelniający poprzedniej instancji Matomo został usunięty. Należy podać token dla tej instancji."
+
+msgid "The auth token was deleted from Drupal. Revoke it in Matomo if nothing else uses it."
+msgstr "Token uwierzytelniający został usunięty z Drupala. Jeśli nic innego go nie używa, należy go unieważnić w Matomo."
+
+msgid "The container belongs to site @container, but reports use site @site."
+msgstr "Kontener należy do witryny @container, ale raporty używają witryny @site."
+
+msgid "The dataLayer"
+msgstr "dataLayer"
+
+msgid "The dataLayer of Matomo Tag Manager."
+msgstr "dataLayer Matomo Tag Managera."
+
+msgid "The settings of the Matomo Analytics module were copied. Uninstall it, then <a href=\":url\">choose a tracking method in Matomo Site Kit</a>."
+msgstr "Ustawienia modułu Matomo Analytics zostały skopiowane. Należy go odinstalować, a następnie <a href=\":url\">wybrać metodę pomiaru w Matomo Site Kit</a>."
+
+msgid "The site ID, @site, was read in the container."
+msgstr "ID witryny, @site, odczytano z kontenera."
+
+msgid "The token is set in settings.php."
+msgstr "Token jest ustawiony w settings.php."
+
+msgid "Top events"
+msgstr "Najczęstsze zdarzenia"
+
+msgid "Top pages"
+msgstr "Najpopularniejsze strony"
+
+msgid "Track without cookies"
+msgstr "Pomiar bez plików cookie"
+
+msgid "Track without waiting for consent"
+msgstr "Pomiar bez czekania na zgodę"
+
+msgid "Tracking is off"
+msgstr "Pomiar jest wyłączony"
+
+msgid "Tracking method"
+msgstr "Metoda pomiaru"
+
+msgid "Tracks Drupal Commerce in Matomo: products, carts, checkout and orders."
+msgstr "Pomiar Drupal Commerce w Matomo: produkty, koszyki, finalizacja zakupu i zamówienia."
+
+msgid "Tracks page views, downloads and outlinks without a container."
+msgstr "Mierzy odsłony, pobrania i linki zewnętrzne bez kontenera."
+
+msgid "Transfer"
+msgstr "Przesyłanie"
+
+msgid "Update date"
+msgstr "Data aktualizacji"
+
+msgid "Use user_id in the Matomo Configuration variable of the container."
+msgstr "Należy użyć user_id w zmiennej „Konfiguracja Matomo” kontenera."
+
+msgid "User-provided data"
+msgstr "Dane podane przez użytkownika"
+
+msgid "Using the dataLayer"
+msgstr "Korzystanie z dataLayer"
+
+msgid "View Matomo reports"
+msgstr "Przeglądanie raportów Matomo"
+
+msgid "Visitors object to tracking with the \"Matomo opt-out\" block. Place it on your privacy page."
+msgstr "Odwiedzający mogą sprzeciwić się pomiarowi za pomocą bloku „Sprzeciw (opt-out) Matomo”. Należy go umieścić na stronie polityki prywatności."
+
+msgid "Visits"
+msgstr "Odwiedziny"
+
+msgid "Visits and page views per day"
+msgstr "Odwiedziny i odsłony dziennie"
+
+msgid "Visits may be counted twice"
+msgstr "Odwiedziny mogą być liczone podwójnie"
+
+msgid "Visits overview"
+msgstr "Przegląd odwiedzin"
+
+msgid "Visits per channel"
+msgstr "Odwiedziny według kanału"
+
+msgid "Visits, channels and most viewed pages."
+msgstr "Odwiedziny, kanały i najczęściej oglądane strony."
+
+msgid "Vocabulary of a term page"
+msgstr "Słownik strony terminu"
+
+msgid "Vocabulary: @label"
+msgstr "Słownik: @label"
+
+msgid "Wait for consent to set cookies"
+msgstr "Pomiar od razu, pliki cookie dopiero po zgodzie"
+
+msgid "Wait for consent to track"
+msgstr "Pomiar dopiero po zgodzie"
+
+msgid "Webforms and contact forms"
+msgstr "Formularze Webform i kontaktowe"
+
+msgid "With an auth token, figures appear in <a href=\":report\">Reports</a> and in the Statistics tab of each content."
+msgstr "Z tokenem uwierzytelniającym dane pojawiają się w menu <a href=\":report\">Raporty</a> i w zakładce „Statystyki” każdej treści."
+
+msgid "Without a site ID, the auth token was not tested."
+msgstr "Bez ID witryny token uwierzytelniający nie został sprawdzony."
+
+msgid "Without an auth token for this instance, the access to the site was not tested."
+msgstr "Bez tokenu uwierzytelniającego dla tej instancji dostęp do witryny nie został sprawdzony."
+
+msgid "Write JavaScript that runs on every tracked page. Give it to people who may already change the code of the site."
+msgstr "Pisanie kodu JavaScript uruchamianego na każdej mierzonej stronie. Uprawnienie dla osób, które już mogą zmieniać kod witryny."
+
+msgid "not found"
+msgstr "nie znaleziono"
+
+msgid "seconds"
+msgstr "sekund"

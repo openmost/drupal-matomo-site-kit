@@ -1,0 +1,618 @@
+# Chinese, Traditional translation of Matomo Site Kit
+msgid ""
+msgstr ""
+"Project-Id-Version: Matomo Site Kit (1.0.x)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh-hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "403 and 404 pages"
+msgstr "403 與 404 頁面"
+
+msgid "<a href=\":url\">Connect your Matomo instance</a> to start tracking."
+msgstr "<a href=\":url\">連接您的 Matomo 執行個體</a>以開始追蹤。"
+
+msgid "@url is available."
+msgstr "@url 可以使用。"
+
+msgid "A token is saved. Enter a new one to replace it."
+msgstr "已儲存權杖。輸入新權杖即可取代。"
+
+msgid "AI chatbots"
+msgstr "AI 聊天機器人"
+
+msgid "Accounts"
+msgstr "帳號"
+
+msgid "Acquisition"
+msgstr "客戶開發"
+
+msgid "Add a dimension"
+msgstr "新增維度"
+
+msgid "Add a site ID and an auth token in the <a href=\":url\">Matomo Site Kit settings</a> to see your reports here."
+msgstr "在 <a href=\":url\">Matomo Site Kit 設定</a>中加入網站 ID 與驗證權杖，即可在此查看報表。"
+
+msgid "Add custom code to the Matomo tracking code"
+msgstr "在 Matomo 追蹤程式碼中加入自訂程式碼"
+
+msgid "Address of your Matomo On-Premise or Matomo Cloud instance."
+msgstr "Matomo On-Premise 或 Matomo Cloud 執行個體的網址。"
+
+msgid "Administer Matomo Site Kit"
+msgstr "管理 Matomo Site Kit"
+
+msgid "Annotate the Matomo graphs when this content is published"
+msgstr "發表此內容時在 Matomo 圖表中加入註解"
+
+msgid "Annotations"
+msgstr "註解"
+
+msgid "Auth token"
+msgstr "驗證權杖"
+
+msgid "Auth token missing"
+msgstr "缺少驗證權杖"
+
+msgid "Automatic (@choice)"
+msgstr "自動（@choice）"
+
+msgid "Available values: {content_type}, {title}, {url}, {author}."
+msgstr "可用的值：{content_type}、{title}、{url}、{author}。"
+
+msgid "Average page load time per day"
+msgstr "每日平均網頁載入時間"
+
+msgid "Average time on page"
+msgstr "網頁平均停留時間"
+
+msgid "Average visit duration"
+msgstr "平均訪問時間"
+
+msgid "Bounce rate"
+msgstr "跳出率"
+
+msgid "Calling Matomo…"
+msgstr "正在連線至 Matomo…"
+
+msgid "Calls _paq.push([\"trackSiteSearch\"]) once the container has started its tracker. Fills the Site Search reports without any tag. To avoid a page view next to each search, block your page view tag when page_type is \"search\"."
+msgstr "容器啟動追蹤器後呼叫 _paq.push([\"trackSiteSearch\"])。不需任何標籤即可填入「站內搜尋」報表。為避免每次搜尋額外產生一次網頁瀏覽，請在 page_type 為 \"search\" 時阻止網頁瀏覽標籤觸發。"
+
+msgid "Change the Matomo instance and the scripts loaded on every page."
+msgstr "變更 Matomo 執行個體以及每個頁面載入的指令碼。"
+
+msgid "Choice of your banner that applies to Matomo."
+msgstr "橫幅中適用於 Matomo 的選項。"
+
+msgid "Classic tracking code"
+msgstr "傳統追蹤程式碼"
+
+msgid "Classic tracking code, site @site"
+msgstr "傳統追蹤程式碼，網站 @site"
+
+msgid "Confirmations"
+msgstr "確認訊息"
+
+msgid "Connect Matomo, choose the tracking method and configure the dataLayer."
+msgstr "連接 Matomo、選擇追蹤方式並設定 dataLayer。"
+
+msgid "Connected"
+msgstr "已連接"
+
+msgid "Connected to the Matomo site %name."
+msgstr "已連接至 Matomo 網站 %name。"
+
+msgid "Connecting Matomo"
+msgstr "連接 Matomo"
+
+msgid "Connection"
+msgstr "連接"
+
+msgid "Consent"
+msgstr "同意"
+
+msgid "Contact links"
+msgstr "聯絡方式連結"
+
+msgid "Container"
+msgstr "容器"
+
+msgid "Container ID, script URL or the whole embed code. Paste the code of a staging environment to load that environment."
+msgstr "容器 ID、指令碼網址或完整的嵌入程式碼。貼上測試環境的程式碼即可載入該環境。"
+
+msgid "Content path"
+msgstr "內容路徑"
+
+msgid "Content title"
+msgstr "內容標題"
+
+msgid "Cookie banner"
+msgstr "Cookie 橫幅"
+
+msgid "Create action scope dimensions in Matomo, then enter their ID here."
+msgstr "在 Matomo 中建立活動維度，再於此輸入其 ID。"
+
+msgid "Custom code"
+msgstr "自訂程式碼"
+
+msgid "Custom dimensions"
+msgstr "自訂維度"
+
+msgid "DOM completion"
+msgstr "DOM 完成"
+
+msgid "DOM processing"
+msgstr "DOM 處理"
+
+msgid "Delete the token"
+msgstr "刪除權杖"
+
+msgid "Dimension @id is already used."
+msgstr "維度 @id 已被使用。"
+
+msgid "Dimension ID"
+msgstr "維度 ID"
+
+msgid "Disable tracking"
+msgstr "停用追蹤"
+
+msgid "Do Not Track"
+msgstr "Do Not Track"
+
+msgid "Domains"
+msgstr "網域"
+
+msgid "Domains of the same site"
+msgstr "同一網站的網域"
+
+msgid "Drupal could not load @url. Check the URL and, with Tag Manager, that the container is published."
+msgstr "Drupal 無法載入 @url。請檢查網址；若使用 Tag Manager，也請確認容器已發布。"
+
+msgid "Drupal messages"
+msgstr "Drupal 訊息"
+
+msgid "Drupal sends page views to Matomo. No script, no cookie, nothing for ad blockers to block, but no downloads nor outlinks. Pages served by Varnish or a CDN are not counted."
+msgstr "由 Drupal 將網頁瀏覽傳送至 Matomo。沒有指令碼，沒有 Cookie，廣告封鎖程式無從封鎖，但無法記錄下載與離開連結。由 Varnish 或 CDN 提供的頁面不計入統計。"
+
+msgid "Drupal sends them to Matomo next to the browser, so that an ad blocker or a closed tab does not hide an order. Needs an auth token, in the Reports in Drupal tab."
+msgstr "除了瀏覽器之外，Drupal 也會將其傳送至 Matomo，即使有廣告封鎖程式或分頁被關閉，也不會漏掉訂單。需要在「Drupal 中的報表」頁籤填寫驗證權杖。"
+
+msgid "Drupal sends them to Matomo next to the browser, so that an ad blocker or a closed tab does not hide an order. They join the visit of the browser. An order also sent by your container is counted once, unless Matomo anonymizes the order IDs. With a cookie banner, only for visitors who have accepted the cookies of Matomo. Needs the ID of the Matomo site."
+msgstr "除了瀏覽器之外，Drupal 也會將其傳送至 Matomo，即使有廣告封鎖程式或分頁被關閉，也不會漏掉訂單。它們會歸入瀏覽器的同一次訪問。容器也傳送的訂單只計算一次，除非 Matomo 將訂單 ID 匿名化。使用 Cookie 橫幅時，僅適用於已接受 Matomo Cookie 的訪客。需要 Matomo 網站的 ID。"
+
+msgid "Email address of logged in users, in the format of Google Ads enhanced conversions. This is personal data, even hashed: only use it in tags that wait for consent, and never in Matomo."
+msgstr "已登入使用者的電子郵件地址，採用 Google Ads 強化轉換的格式。即使經過雜湊處理，這仍是個人資料：只能用於等待同意的標籤，切勿用於 Matomo。"
+
+msgid "Email and phone links"
+msgstr "電子郵件與電話連結"
+
+msgid "Enter the URL of your Matomo instance."
+msgstr "請輸入 Matomo 執行個體的網址。"
+
+msgid "Enter the URL of your instance, choose a tracking method and enter its container or site ID on the <a href=\":settings\">settings page</a>."
+msgstr "在<a href=\":settings\">設定頁面</a>輸入執行個體的網址，選擇追蹤方式，並輸入對應的容器 ID 或網站 ID。"
+
+msgid "Enter the auth token."
+msgstr "請輸入驗證權杖。"
+
+msgid "Enter the container to load."
+msgstr "請輸入要載入的容器。"
+
+msgid "Enter the dimension ID."
+msgstr "請輸入維度 ID。"
+
+msgid "Enter the site ID."
+msgstr "請輸入網站 ID。"
+
+msgid "Event name"
+msgstr "事件名稱"
+
+msgid "Events"
+msgstr "事件"
+
+msgid "Exclusions"
+msgstr "排除"
+
+msgid "Exit rate"
+msgstr "離開率"
+
+msgid "Expose Matomo configuration"
+msgstr "提供 Matomo 設定"
+
+msgid "Expose page context"
+msgstr "提供頁面情境"
+
+msgid "For your own tags."
+msgstr "供您自己的標籤使用。"
+
+msgid "Form submissions"
+msgstr "表單提交"
+
+msgid "Heartbeat delay"
+msgstr "心跳間隔"
+
+msgid "Heartbeat timer"
+msgstr "心跳計時器"
+
+msgid "Identifies logged in users by a hash of their account ID."
+msgstr "以帳號 ID 的雜湊值識別已登入使用者。"
+
+msgid "Ignores visitors whose browser asks not to be tracked. Few browsers still offer this setting."
+msgstr "忽略瀏覽器要求不被追蹤的訪客。目前仍提供此設定的瀏覽器很少。"
+
+msgid "In Matomo Tag Manager, create a Data-Layer variable named after a key, such as page_type, then use it in your tags and triggers."
+msgstr "在 Matomo Tag Manager 中建立一個 Data-Layer 變數，以鍵名命名，例如 page_type，然後在標籤與觸發器中使用。"
+
+msgid "In Matomo: Administration > Websites > Manage."
+msgstr "在 Matomo 中：管理中心 > 網站 > 管理。"
+
+msgid "JavaScript added right before trackPageView. An error in it stops the tracking, so check the console of your browser."
+msgstr "在 trackPageView 之前加入的 JavaScript。其中若有錯誤，追蹤會停止，請檢查瀏覽器的主控台。"
+
+msgid "Keyword, category and number of results of the core search pages and of Views pages with a full text filter, Search API included."
+msgstr "核心搜尋頁面以及含全文篩選條件的 Views 頁面（包括 Search API）的關鍵字、類別與結果數量。"
+
+msgid "Last @days days"
+msgstr "最近 @days 天"
+
+msgid "Last @days days, see the reports"
+msgstr "最近 @days 天，查看報表"
+
+msgid "Loading the figures from Matomo…"
+msgstr "正在從 Matomo 載入數據…"
+
+msgid "Loads your container and fills its dataLayer. Tags, consent and goals are managed in Matomo."
+msgstr "載入容器並填入其 dataLayer。標籤、同意與目標在 Matomo 中管理。"
+
+msgid "Login status"
+msgstr "登入狀態"
+
+msgid "Logins, logouts and registrations"
+msgstr "登入、登出與註冊"
+
+msgid "Matomo Analytics and Matomo Tag Manager for Drupal, with a native dataLayer, site search, AI chatbot tracking and privacy options."
+msgstr "適用於 Drupal 的 Matomo Analytics 與 Matomo Tag Manager，具備原生 dataLayer、站內搜尋、AI 聊天機器人追蹤與隱私選項。"
+
+msgid "Matomo Site Kit Commerce tracks the products, carts, checkouts and orders of Drupal Commerce. It follows the tracking method of Matomo Site Kit and has one option, in the Measurement tab of its settings: to send carts and orders from the server, next to the browser. With Tag Manager, it fills the dataLayer with the ecommerce events of Google Analytics 4. With the other methods, it fills the ecommerce reports of Matomo: turn ecommerce on in the settings of the Matomo site."
+msgstr "Matomo Site Kit Commerce 追蹤 Drupal Commerce 的產品、購物車、結帳與訂單。它沿用 Matomo Site Kit 的追蹤方式，只有一個選項，位於其設定的「測量」頁籤：除了瀏覽器之外，也從伺服器傳送購物車與訂單。使用 Tag Manager 時，它以 Google Analytics 4 的電子商務事件填入 dataLayer。使用其他方式時，它填入 Matomo 的電子商務報表：請在 Matomo 網站的設定中啟用電子商務。"
+
+msgid "Matomo Site Kit connects this site to Matomo Analytics. It loads your Tag Manager container or the classic tracking code, or tracks visits from the server. It describes each page, and records site searches and AI chatbots."
+msgstr "Matomo Site Kit 將此網站連接至 Matomo Analytics。它載入您的 Tag Manager 容器或傳統追蹤程式碼，或從伺服器追蹤訪問。它描述每個頁面，並記錄站內搜尋與 AI 聊天機器人。"
+
+msgid "Matomo Tag Manager (recommended)"
+msgstr "Matomo Tag Manager（建議）"
+
+msgid "Matomo URL"
+msgstr "Matomo 網址"
+
+msgid "Matomo did not answer. The reason is in the <a href=\":url\">recent log messages</a>."
+msgstr "Matomo 沒有回應。原因請見<a href=\":url\">最近日誌訊息</a>。"
+
+msgid "Matomo did not answer. The reason is in the log."
+msgstr "Matomo 沒有回應。原因請見日誌。"
+
+msgid "Matomo key figures"
+msgstr "Matomo 關鍵指標"
+
+msgid "Matomo needs it to accept the IP address of your visitors. Create it with a user that has write access to the site."
+msgstr "Matomo 需要它才能接受訪客的 IP 位址。請以對該網站具有編輯權限的使用者建立。"
+
+msgid "Matomo opt-out"
+msgstr "Matomo 拒絕追蹤"
+
+msgid "Matomo recommends 15 seconds."
+msgstr "Matomo 建議 15 秒。"
+
+msgid "Matomo refused the auth token for site @site."
+msgstr "Matomo 拒絕了網站 @site 的驗證權杖。"
+
+msgid "Measured address"
+msgstr "統計的網址"
+
+msgid "Measurement"
+msgstr "測量"
+
+msgid "Measures the time spent on the last page of a visit."
+msgstr "測量訪問中最後一個網頁的停留時間。"
+
+msgid "Needs the site ID and the auth token."
+msgstr "需要網站 ID 與驗證權杖。"
+
+msgid "Network"
+msgstr "網路"
+
+msgid "No custom dimension."
+msgstr "沒有自訂維度。"
+
+msgid "No data for this period."
+msgstr "此期間沒有資料。"
+
+msgid "No visit is sent to Matomo until you <a href=\":url\">enter the auth token</a>."
+msgstr "在您<a href=\":url\">輸入驗證權杖</a>之前，不會傳送任何訪問至 Matomo。"
+
+msgid "Not configured"
+msgstr "未設定"
+
+msgid "Not connected"
+msgstr "未連接"
+
+msgid "Nothing is sent to Matomo until you <a href=\":url\">choose a tracking method</a>."
+msgstr "在您<a href=\":url\">選擇追蹤方式</a>之前，不會傳送任何資料至 Matomo。"
+
+msgid "On load"
+msgstr "on load"
+
+msgid "One container can then serve several sites. The environment is set in settings.php, in $settings['matomo_site_kit.environment'], or announced by the hosting platform."
+msgstr "如此一個容器即可用於多個網站。環境在 settings.php 的 $settings['matomo_site_kit.environment'] 中設定，或由代管平台提供。"
+
+msgid "One event on the page that follows: login, logout or sign_up."
+msgstr "在隨後的頁面傳送一個事件：login、logout 或 sign_up。"
+
+msgid "One event per click: click_email or click_phone. The address is not sent."
+msgstr "每次點擊傳送一個事件：click_email 或 click_phone。不傳送實際的地址或號碼。"
+
+msgid "One event per form that Drupal has accepted: webform_submit or contact_form_submit. Webforms submitted in Ajax are included."
+msgstr "Drupal 每接受一份表單即傳送一個事件：webform_submit 或 contact_form_submit。包括以 Ajax 提交的 Webform 表單。"
+
+msgid "One event per message shown to visitors. Messages may hold what they typed, so their text only goes to the dataLayer."
+msgstr "每向訪客顯示一則訊息即傳送一個事件。訊息可能包含訪客輸入的內容，因此其文字只傳送至 dataLayer。"
+
+msgid "One event per missing page, and per page that the visitor may not see. Without Tag Manager, the page title also holds its address and the page that links to it."
+msgstr "訪客每次遇到不存在或無權檢視的頁面時傳送一個事件。不使用 Tag Manager 時，網頁標題還包含該頁面的網址與連結到它的頁面。"
+
+msgid "One path per line, * is a wildcard. Administration pages and one-time login links are never tracked."
+msgstr "每行一個路徑，* 為萬用字元。管理頁面與一次性登入連結一律不追蹤。"
+
+msgid "One per line, such as www.example.com or *.example.com. Visits continue from one domain to the other, and their links are not outlinks."
+msgstr "每行一個，例如 www.example.com 或 *.example.com。訪問會在這些網域之間延續，它們之間的連結不算離開連結。"
+
+msgid "Open Matomo"
+msgstr "開啟 Matomo"
+
+msgid "Page context"
+msgstr "頁面情境"
+
+msgid "Page performance"
+msgstr "網頁效能"
+
+msgid "Page type"
+msgstr "頁面類型"
+
+msgid "Page views"
+msgstr "瀏覽數"
+
+msgid "Parent of a term page"
+msgstr "分類詞頁面的上層分類詞"
+
+msgid "Paths"
+msgstr "路徑"
+
+msgid "Paths that are not tracked"
+msgstr "不追蹤的路徑"
+
+msgid "Place the opt-out block"
+msgstr "置放拒絕追蹤區塊"
+
+msgid "Placing blocks"
+msgstr "置放區塊"
+
+msgid "Privacy"
+msgstr "隱私"
+
+msgid "Publication date"
+msgstr "發表日期"
+
+msgid "Pushed on every page before the container starts, with one key per vocabulary. Send the values to custom dimensions from the container."
+msgstr "在容器啟動前推送至每個頁面，每個主分類對應一個鍵。請在容器中將這些值傳送至自訂維度。"
+
+msgid "Pushed when a form is sent, never with what visitors typed. Forms submitted in Ajax are not included."
+msgstr "在表單送出時推送，絕不包含訪客輸入的內容。不包括以 Ajax 提交的表單。"
+
+msgid "Pushes a cmp_consent_granted or cmp_consent_denied event on each page, and when the choice changes."
+msgstr "在每個頁面以及選擇變更時推送 cmp_consent_granted 或 cmp_consent_denied 事件。"
+
+msgid "Reading reports"
+msgstr "閱讀報表"
+
+msgid "Records the pages ChatGPT, Claude, Perplexity, Gemini or Mistral read to answer their users, cached pages included. Needs Matomo 5.7 or later."
+msgstr "記錄 ChatGPT、Claude、Perplexity、Gemini 或 Mistral 為回答使用者而讀取的網頁，包括快取網頁。需要 Matomo 5.7 或更新版本。"
+
+msgid "Reports in Drupal"
+msgstr "Drupal 中的報表"
+
+msgid "Reports use the site ID and the auth token of the connection."
+msgstr "報表使用連接中的網站 ID 與驗證權杖。"
+
+msgid "Roles that are not tracked"
+msgstr "不追蹤的角色"
+
+msgid "Roles, when User ID is on"
+msgstr "角色（啟用使用者 ID 時）"
+
+msgid "See the figures of the whole site in Reports and those of each content."
+msgstr "在「報告」中查看整個網站的數據，以及每個內容的數據。"
+
+msgid "See the reports"
+msgstr "查看報表"
+
+msgid "Select the value of dimension @id."
+msgstr "請選擇維度 @id 的值。"
+
+msgid "Send carts and orders from the server"
+msgstr "從伺服器傳送購物車與訂單"
+
+msgid "Send site search to"
+msgstr "站內搜尋傳送至"
+
+msgid "Sends nothing to Matomo and keeps your settings. Reports and annotations still work."
+msgstr "不傳送任何資料至 Matomo，並保留您的設定。報表與註解仍可使用。"
+
+msgid "Server"
+msgstr "伺服器"
+
+msgid "Server-side (PHP)"
+msgstr "伺服器端（PHP）"
+
+msgid "Server-side tracking, site @site"
+msgstr "伺服器端追蹤，網站 @site"
+
+msgid "Shared with Google Tag Manager. Matomo reads it when the container starts. For later events, turn on \"Actively synchronise from the Google Tag Manager data layer\" in the container."
+msgstr "與 Google Tag Manager 共用。Matomo 在容器啟動時讀取它。對於之後的事件，請在容器中啟用「主動從 Google 代碼管理工具的 data layer 同步」。"
+
+msgid "Show the introduction text"
+msgstr "顯示說明文字"
+
+msgid "Shows Matomo figures in Reports and on each content. Create it with a user that only has view access."
+msgstr "在「報告」與每個內容中顯示 Matomo 數據。請以僅有檢視權限的使用者建立。"
+
+msgid "Site ID"
+msgstr "網站 ID"
+
+msgid "Site search"
+msgstr "站內搜尋"
+
+msgid "Site whose figures are shown. With Tag Manager, it is also used to track AI chatbots and is read in the container when left empty."
+msgstr "報表所顯示數據的網站。使用 Tag Manager 時，它也用於追蹤 AI 聊天機器人；留空則從容器中讀取。"
+
+msgid "Statistics"
+msgstr "統計"
+
+msgid "Statistics of %title"
+msgstr "%title 的統計"
+
+msgid "Tag Manager container @container"
+msgstr "Tag Manager 容器 @container"
+
+msgid "Test the connection"
+msgstr "測試連接"
+
+msgid "The \"Matomo opt-out\" block goes on your privacy page. The \"Matomo key figures\" block goes on a dashboard, only users who may view Matomo reports see it."
+msgstr "「Matomo 拒絕追蹤」區塊用於隱私權政策頁面。「Matomo 關鍵指標」區塊用於儀表板，只有可檢視 Matomo 報表的使用者才看得到。"
+
+msgid "The Matomo Analytics module also adds a tracking code. Uninstall it."
+msgstr "Matomo Analytics 模組也會加入追蹤程式碼。請將其解除安裝。"
+
+msgid "The Matomo tracker (recommended)"
+msgstr "Matomo 追蹤器（建議）"
+
+msgid "The auth token of the previous Matomo instance was deleted. Enter one for this instance."
+msgstr "先前 Matomo 執行個體的驗證權杖已刪除。請輸入此執行個體的權杖。"
+
+msgid "The auth token was deleted from Drupal. Revoke it in Matomo if nothing else uses it."
+msgstr "驗證權杖已從 Drupal 中刪除。若沒有其他用途，請在 Matomo 中將其撤銷。"
+
+msgid "The container belongs to site @container, but reports use site @site."
+msgstr "容器屬於網站 @container，但報表使用的是網站 @site。"
+
+msgid "The dataLayer"
+msgstr "dataLayer"
+
+msgid "The dataLayer of Matomo Tag Manager."
+msgstr "Matomo Tag Manager 的 dataLayer。"
+
+msgid "The settings of the Matomo Analytics module were copied. Uninstall it, then <a href=\":url\">choose a tracking method in Matomo Site Kit</a>."
+msgstr "已複製 Matomo Analytics 模組的設定。請解除安裝該模組，然後<a href=\":url\">在 Matomo Site Kit 中選擇追蹤方式</a>。"
+
+msgid "The site ID, @site, was read in the container."
+msgstr "已從容器中讀取網站 ID：@site。"
+
+msgid "The token is set in settings.php."
+msgstr "權杖在 settings.php 中設定。"
+
+msgid "Top events"
+msgstr "熱門事件"
+
+msgid "Top pages"
+msgstr "熱門網頁"
+
+msgid "Track without cookies"
+msgstr "不使用 Cookie 追蹤"
+
+msgid "Track without waiting for consent"
+msgstr "不等待同意即追蹤"
+
+msgid "Tracking is off"
+msgstr "追蹤已停用"
+
+msgid "Tracking method"
+msgstr "追蹤方式"
+
+msgid "Tracks Drupal Commerce in Matomo: products, carts, checkout and orders."
+msgstr "在 Matomo 中追蹤 Drupal Commerce：產品、購物車、結帳與訂單。"
+
+msgid "Tracks page views, downloads and outlinks without a container."
+msgstr "不需容器即可追蹤網頁瀏覽、下載與離開連結。"
+
+msgid "Transfer"
+msgstr "傳輸"
+
+msgid "Update date"
+msgstr "更新日期"
+
+msgid "Use user_id in the Matomo Configuration variable of the container."
+msgstr "在容器的「Matomo 設定」變數中使用 user_id。"
+
+msgid "User-provided data"
+msgstr "使用者提供的資料"
+
+msgid "Using the dataLayer"
+msgstr "使用 dataLayer"
+
+msgid "View Matomo reports"
+msgstr "檢視 Matomo 報表"
+
+msgid "Visitors object to tracking with the \"Matomo opt-out\" block. Place it on your privacy page."
+msgstr "訪客透過「Matomo 拒絕追蹤」區塊拒絕追蹤。請將其置放於隱私權政策頁面。"
+
+msgid "Visits"
+msgstr "訪問數"
+
+msgid "Visits and page views per day"
+msgstr "每日訪問數與瀏覽數"
+
+msgid "Visits may be counted twice"
+msgstr "訪問可能被重複計算"
+
+msgid "Visits overview"
+msgstr "訪問總覽"
+
+msgid "Visits per channel"
+msgstr "各管道的訪問數"
+
+msgid "Visits, channels and most viewed pages."
+msgstr "訪問、管道與瀏覽最多的網頁。"
+
+msgid "Vocabulary of a term page"
+msgstr "分類詞頁面的主分類"
+
+msgid "Vocabulary: @label"
+msgstr "主分類：@label"
+
+msgid "Wait for consent to set cookies"
+msgstr "等待同意後再設定 Cookie"
+
+msgid "Wait for consent to track"
+msgstr "等待同意後再追蹤"
+
+msgid "Webforms and contact forms"
+msgstr "Webform 表單與聯絡表單"
+
+msgid "With an auth token, figures appear in <a href=\":report\">Reports</a> and in the Statistics tab of each content."
+msgstr "填寫驗證權杖後，數據會顯示在<a href=\":report\">報告</a>與每個內容的「統計」頁籤中。"
+
+msgid "Without a site ID, the auth token was not tested."
+msgstr "沒有網站 ID，因此未測試驗證權杖。"
+
+msgid "Without an auth token for this instance, the access to the site was not tested."
+msgstr "沒有此執行個體的驗證權杖，因此未測試對網站的存取權限。"
+
+msgid "Write JavaScript that runs on every tracked page. Give it to people who may already change the code of the site."
+msgstr "撰寫在每個受追蹤頁面上執行的 JavaScript。請只授予已可變更網站程式碼的人員。"
+
+msgid "not found"
+msgstr "找不到"
+
+msgid "seconds"
+msgstr "秒"

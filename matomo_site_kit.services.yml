@@ -99,6 +99,9 @@ services:
 
   Drupal\matomo_site_kit\Hook\HelpHooks: {}
 
+  Drupal\matomo_site_kit\Hook\TranslationHooks:
+    arguments: ['@extension.list.module']
+
   Drupal\matomo_site_kit\Hook\RequirementsHooks:
     arguments:
       - '@Drupal\matomo_site_kit\TrackingSettings'

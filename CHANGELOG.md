@@ -5,7 +5,7 @@ All notable changes to this module are listed here. The format follows
 [Semantic Versioning](https://semver.org/).
 
 
-## Unreleased
+## 1.0.0-beta1 - 2026-12-03
 
 ### Added
 
@@ -27,4 +27,6 @@ All notable changes to this module are listed here. The format follows
   Track, an opt-out block, a hashed User ID, excluded roles and paths.
 - The settings shared with the Matomo Analytics module are copied on
   installation.
+- Translations in Arabic, Chinese (simplified and traditional), Dutch, French,
+  German, Italian, Japanese, Polish, Portuguese and Spanish.
 - Support for Drupal 10.3, 11 and 12.
