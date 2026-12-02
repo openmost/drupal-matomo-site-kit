@@ -1,8 +1,10 @@
 accessibilite
 Acquia
+anonymization
 apiv
 busca
 busqueda
+categ
 chatbot
 chatbots
 Colorbox
