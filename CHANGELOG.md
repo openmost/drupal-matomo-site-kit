@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this module are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+
+## Unreleased
+
+### Added
+
+- Three tracking methods: a Matomo Tag Manager container, the classic tracking
+  code, or requests sent by Drupal without any script or cookie.
+- A dataLayer filled by Drupal: type of page, content, taxonomy terms, dates,
+  language, login status and environment, in `_mtm` or `dataLayer`.
+- Events for searches, logins, logouts, registrations, webforms, contact forms,
+  email and phone links, missing pages and Drupal messages.
+- Custom dimensions filled from the page, the content and the user.
+- Pages read by AI chatbots, for the reports of Matomo 5.7 and later.
+- Reports in the administration, a Statistics tab on each content and a block
+  with the key figures.
+- Annotations on the Matomo graphs when a content is published.
+- Consent modes, support for EU Cookie Compliance, Klaro and COOKiES, Do Not
+  Track, an opt-out block, a hashed User ID, excluded roles and paths.
+- The settings shared with the Matomo Analytics module are copied on
+  installation.
+- Support for Drupal 10.3, 11 and 12.
