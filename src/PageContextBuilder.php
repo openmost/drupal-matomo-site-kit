@@ -7,9 +7,11 @@ namespace Drupal\matomo_site_kit;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Config\Entity\ConfigEntityInterface;
+use Drupal\Core\Config\Entity\ConfigEntityStorageInterface;
 use Drupal\Core\Controller\TitleResolverInterface;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Entity\EntityChangedInterface;
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
@@ -20,6 +22,7 @@ use Drupal\Core\Path\PathMatcherInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\node\NodeInterface;
 use Drupal\taxonomy\TermInterface;
 use Drupal\user\UserInterface;
@@ -30,7 +33,8 @@ use Symfony\Component\HttpFoundation\RequestStack;
  *
  * Keys are flat and stable, they end up as Tag Manager variables. page_type is
  * the template or the main object of the page, the content_* keys tell which
- * one it is. Values never hold personal data.
+ * one it is. page_type and content_type are the same in every language. Values
+ * never hold personal data.
  */
 class PageContextBuilder {
 
@@ -176,14 +180,14 @@ class PageContextBuilder {
       $form = $this->routeMatch->getParameter('webform') ?? $this->routeMatch->getParameter('contact_form');
       if ($form instanceof ConfigEntityInterface) {
         $cacheability->addCacheableDependency($form);
-        $context['content_type'] = (string) $form->getEntityType()->getLabel();
+        $context['content_type'] = $this->entityTypeLabel($form);
         $context['content_id'] = (string) $form->id();
       }
     }
     elseif ($view_id && str_starts_with($route_name, 'view.')) {
       $context = [
         'page_type' => 'view_' . $view_id,
-        'content_type' => (string) $this->t('View'),
+        'content_type' => 'View',
         'content_id' => $view_id,
       ];
     }
@@ -230,7 +234,7 @@ class PageContextBuilder {
     if ($entity instanceof UserInterface) {
       return [
         'page_type' => 'user_profile',
-        'content_type' => (string) $entity->getEntityType()->getLabel(),
+        'content_type' => $this->entityTypeLabel($entity),
         'content_id' => (int) $entity->id(),
       ];
     }
@@ -334,16 +338,25 @@ class PageContextBuilder {
   }
 
   /**
-   * Label of the bundle, page_type already holds its machine name.
+   * Original label of the bundle, page_type already holds its machine name.
    */
   protected function bundleLabel(ContentEntityInterface $entity, CacheableMetadata $cacheability): string {
     $bundle_entity_type = $entity->getEntityType()->getBundleEntityType();
-    $bundle = $bundle_entity_type ? $this->entityTypeManager->getStorage($bundle_entity_type)->load($entity->bundle()) : NULL;
+    $storage = $bundle_entity_type ? $this->entityTypeManager->getStorage($bundle_entity_type) : NULL;
+    $bundle = $storage instanceof ConfigEntityStorageInterface ? $storage->loadOverrideFree($entity->bundle()) : NULL;
     if (!$bundle) {
-      return (string) $entity->getEntityType()->getLabel();
+      return $this->entityTypeLabel($entity);
     }
     $cacheability->addCacheableDependency($bundle);
     return (string) $bundle->label();
+  }
+
+  /**
+   * Label of an entity type, without the translation of the current language.
+   */
+  protected function entityTypeLabel(EntityInterface $entity): string {
+    $label = $entity->getEntityType()->getLabel();
+    return $label instanceof TranslatableMarkup ? $label->getUntranslatedString() : (string) $label;
   }
 
 }

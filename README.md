@@ -149,6 +149,9 @@ Google Tag Manager, before the container starts:
 | `user_data` | When User-provided data is on |
 | One key per vocabulary | `tags: "Transport, Housing"` |
 
+`page_type` and `content_type` are the same in every language of the site.
+Titles, paths and terms are those of the page.
+
 ![dataLayer options](docs/images/datalayer.webp)
 
 These events follow:

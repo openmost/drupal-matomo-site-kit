@@ -21,6 +21,8 @@ use Drupal\matomo_site_kit\Hook\PageHooks;
 use Drupal\matomo_site_kit\Hook\VisitorEventHooks;
 use Drupal\matomo_site_kit\TrackingSettings;
 use Drupal\matomo_site_kit\VisitorEvents;
+use Drupal\language\ConfigurableLanguageManagerInterface;
+use Drupal\language\Entity\ConfigurableLanguage;
 use Drupal\node\Entity\Node;
 use Drupal\path_alias\Entity\PathAlias;
 use Drupal\taxonomy\Entity\Term;
@@ -104,6 +106,25 @@ class PageTrackingTest extends MatomoSiteKitKernelTestBase {
     // The container sets the dimensions, whatever was saved for other methods.
     $this->configure(['custom_dimensions' => [1 => 'page_type']]);
     $this->assertStringNotContainsString('_paq', $this->snippet('/node/' . $node->id()));
+  }
+
+  /**
+   * The type of a content keeps its name on the translated pages.
+   */
+  public function testContentTypeLanguage(): void {
+    $this->enableModules(['language']);
+    $this->installConfig(['language']);
+    ConfigurableLanguage::createFromLangcode('fr')->save();
+    $language_manager = $this->container->get('language_manager');
+    $this->assertInstanceOf(ConfigurableLanguageManagerInterface::class, $language_manager);
+    $language_manager->getLanguageConfigOverride('fr', 'node.type.news')->set('name', 'Actualité')->save();
+    $node = $this->createTaggedNode([]);
+
+    $language_manager->setConfigOverrideLanguage($language_manager->getLanguage('fr'));
+    $storage = $this->container->get('entity_type.manager')->getStorage('node_type');
+    $storage->resetCache();
+    $this->assertSame('Actualité', $storage->load('news')->label());
+    $this->assertSame('News item', $this->pageContext('/node/' . $node->id())['content_type']);
   }
 
   /**

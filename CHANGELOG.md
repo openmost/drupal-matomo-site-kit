@@ -5,6 +5,13 @@ All notable changes to this module are listed here. The format follows
 [Semantic Versioning](https://semver.org/).
 
 
+## 1.0.0-beta2 - 2026-12-03
+
+### Changed
+
+- `content_type` is the same in every language of the site.
+
+
 ## 1.0.0-beta1 - 2026-12-03
 
 ### Added
