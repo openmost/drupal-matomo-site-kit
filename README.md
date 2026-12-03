@@ -314,6 +314,11 @@ Custom variables, page titles as a hierarchy, the local copy of `matomo.js` and
 Colorbox tracking have no equivalent. Use custom dimensions, the classic custom
 code or a Tag Manager container.
 
+If you would rather keep the Matomo Analytics module, [Matomo AI chatbot
+tracking](https://www.drupal.org/project/matomo_ai_chatbot_tracking) adds the
+pages read by AI chatbots to it. Use one solution or the other, or these pages
+are counted twice.
+
 
 ## Content Security Policy
 

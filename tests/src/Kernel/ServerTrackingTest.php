@@ -89,6 +89,42 @@ class ServerTrackingTest extends MatomoSiteKitKernelTestBase {
   }
 
   /**
+   * The chatbots are the ones that Matomo stores, other AI agents are ignored.
+   */
+  public function testChatbotList(): void {
+    $this->container->get(MatomoConnection::class)->setToken('secret');
+    $this->configure(['method' => 'server']);
+
+    $chatbots = [
+      'ChatGPT-User',
+      'MistralAI-User',
+      'Gemini-Deep-Research',
+      'Claude-User',
+      'Perplexity-User',
+      'Google-GeminiNotebook',
+      'Google-NotebookLM',
+    ];
+    foreach ($chatbots as $name) {
+      $this->matomo->append(new Response());
+      $requests = $this->visit('/user/register', "Mozilla/5.0 (compatible; $name/1.0)");
+      $this->assertCount(1, $requests, $name);
+      $this->assertSame('1', $requests[0]['recMode'], $name);
+    }
+
+    $agents = [
+      'GPTBot',
+      'GoogleAgent-Mariner',
+      'Devin',
+      'NovaAct',
+      'Google-Extended',
+      'Google-CloudVertexBot',
+    ];
+    foreach ($agents as $name) {
+      $this->assertSame([], $this->visit('/user/register', "Mozilla/5.0 (compatible; $name/1.0)"), $name);
+    }
+  }
+
+  /**
    * Chatbots are told apart when they ask for a page that does not exist.
    */
   public function testMissingPage(): void {

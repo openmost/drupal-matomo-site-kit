@@ -24,6 +24,7 @@ Fmissing
 fulltext
 Fwww
 generales
+googleagent
 Googlebot
 googlemail
 hersteller
@@ -38,6 +39,7 @@ lpignore
 marca
 marque
 merk
+novaact
 nullsafe
 Openmost
 outlinks

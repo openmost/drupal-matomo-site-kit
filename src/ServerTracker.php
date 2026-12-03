@@ -18,21 +18,18 @@ use Symfony\Component\HttpFoundation\Request;
 class ServerTracker {
 
   /**
-   * User agent substrings, the list of the Matomo PHP tracker and its FAQ.
+   * User agent substrings, the list of BotDetector in Matomo.
+   *
+   * Matomo discards the requests of any other agent.
    */
   protected const CHATBOTS = [
-    'GPTBot',
     'ChatGPT-User',
     'MistralAI-User',
     'Gemini-Deep-Research',
     'Claude-User',
     'Perplexity-User',
-    'GoogleAgent',
+    'Google-GeminiNotebook',
     'Google-NotebookLM',
-    'Devin',
-    'NovaAct',
-    'Google-Extended',
-    'Google-CloudVertexBot',
   ];
 
   /**
@@ -81,7 +78,7 @@ class ServerTracker {
     $purpose = $request->headers->get('Sec-Purpose') . $request->headers->get('Purpose') . $request->headers->get('X-Moz');
 
     return $user_agent !== ''
-      && !preg_match('/(?<!cu)bot|crawl|spider|slurp|curl|wget|python|java\/|monitor/i', $user_agent)
+      && !preg_match('/(?<!cu)bot|crawl|spider|slurp|curl|wget|python|java\/|monitor|googleagent|google-extended|devin\/|novaact/i', $user_agent)
       && stripos($purpose, 'prefetch') === FALSE
       && !$request->cookies->has(self::OPT_OUT_COOKIE);
   }

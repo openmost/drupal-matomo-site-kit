@@ -5,6 +5,14 @@ All notable changes to this module are listed here. The format follows
 [Semantic Versioning](https://semver.org/).
 
 
+## 1.0.0-beta3 - 2026-12-03
+
+### Fixed
+
+- The AI chatbots are the same as in Matomo: Google-GeminiNotebook, the new name
+  of NotebookLM, is recorded, and agents that Matomo ignores are not sent.
+
+
 ## 1.0.0-beta2 - 2026-12-03
 
 ### Changed
