@@ -117,13 +117,13 @@ class PageTrackingTest extends MatomoSiteKitKernelTestBase {
     ConfigurableLanguage::createFromLangcode('fr')->save();
     $language_manager = $this->container->get('language_manager');
     $this->assertInstanceOf(ConfigurableLanguageManagerInterface::class, $language_manager);
-    $language_manager->getLanguageConfigOverride('fr', 'node.type.news')->set('name', 'Actualité')->save();
+    $language_manager->getLanguageConfigOverride('fr', 'node.type.news')->set('name', 'Article')->save();
     $node = $this->createTaggedNode([]);
 
     $language_manager->setConfigOverrideLanguage($language_manager->getLanguage('fr'));
     $storage = $this->container->get('entity_type.manager')->getStorage('node_type');
     $storage->resetCache();
-    $this->assertSame('Actualité', $storage->load('news')->label());
+    $this->assertSame('Article', $storage->load('news')->label());
     $this->assertSame('News item', $this->pageContext('/node/' . $node->id())['content_type']);
   }
 
