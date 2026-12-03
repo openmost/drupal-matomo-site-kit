@@ -5,6 +5,15 @@ All notable changes to this module are listed here. The format follows
 [Semantic Versioning](https://semver.org/).
 
 
+## Unreleased
+
+### Fixed
+
+- Matomo Cloud: the CDN address of an account with a custom domain, and an
+  address typed with `http://`, are accepted as the Matomo URL.
+- Matomo Cloud accounts on `innocraft.cloud` load their files from the CDN.
+
+
 ## 1.0.0-beta3 - 2026-12-03
 
 ### Fixed

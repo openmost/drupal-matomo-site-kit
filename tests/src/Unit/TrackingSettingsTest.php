@@ -51,6 +51,16 @@ class TrackingSettingsTest extends UnitTestCase {
         'https://cdn.matomo.cloud/acme.matomo.cloud/container_abcd1234.js',
         'https://acme.matomo.cloud',
       ],
+      'cloud CDN, custom domain' => [
+        'https://cdn.matomo.cloud/stats.example.com/container_abcd1234.js',
+        'https://stats.example.com',
+      ],
+      'innocraft.cloud, plain HTTP' => ['http://acme.innocraft.cloud', 'https://acme.innocraft.cloud'],
+      'innocraft.cloud, old CDN' => [
+        'https://cdn.innocraft.cloud/acme.innocraft.cloud/container_abcd1234.js',
+        'https://acme.innocraft.cloud',
+      ],
+      'cloud, plain HTTP' => ['http://acme.matomo.cloud/', 'https://acme.matomo.cloud'],
     ];
   }
 
@@ -100,6 +110,12 @@ class TrackingSettingsTest extends UnitTestCase {
     return [
       ['https://example.com/matomo', NULL, 'https://example.com/matomo/matomo.js'],
       ['https://example.com/matomo', 'abcd1234', 'https://example.com/matomo/js/container_abcd1234.js'],
+      ['https://acme.innocraft.cloud', NULL, 'https://cdn.matomo.cloud/acme.innocraft.cloud/matomo.js'],
+      [
+        'https://acme.innocraft.cloud',
+        'abcd1234',
+        'https://cdn.matomo.cloud/acme.innocraft.cloud/container_abcd1234.js',
+      ],
       ['https://acme.matomo.cloud', NULL, 'https://cdn.matomo.cloud/acme.matomo.cloud/matomo.js'],
       [
         'https://acme.matomo.cloud',

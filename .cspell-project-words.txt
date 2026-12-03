@@ -31,6 +31,7 @@ hersteller
 idgoal
 idsite
 impressum
+innocraft
 kateg
 Klaro
 legales

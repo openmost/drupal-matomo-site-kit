@@ -159,7 +159,7 @@ class TrackingSettings {
    * Builds the script URL, Matomo Cloud serves its files from a CDN.
    */
   public static function buildScriptUrl(string $host, ?string $container_id): string {
-    $cloud = preg_match('#^https://([a-z0-9-]+\.matomo\.cloud)$#i', $host, $matches) === 1;
+    $cloud = preg_match('#^https://([a-z0-9-]+\.(?:matomo|innocraft)\.cloud)$#i', $host, $matches) === 1;
     $base = $cloud ? 'https://cdn.matomo.cloud/' . $matches[1] : $host;
 
     if ($container_id === NULL) {
@@ -180,7 +180,9 @@ class TrackingSettings {
       $value = 'https://' . ltrim($value, '/');
     }
     $value = preg_replace('/[?#].*$/', '', $value);
-    $value = preg_replace('#^https://cdn\.matomo\.cloud/([a-z0-9-]+\.matomo\.cloud).*$#i', 'https://$1', $value);
+    // The CDN path starts with the instance, a custom domain on some accounts.
+    $value = preg_replace('#^https?://cdn\.(?:matomo|innocraft)\.cloud/([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?:/.*)?$#i', 'https://$1', $value);
+    $value = preg_replace('#^http://([a-z0-9-]+\.(?:matomo|innocraft)\.cloud)(?=/|$)#i', 'https://$1', $value);
     $value = preg_replace('#/(index\.php|matomo\.php|matomo\.js|piwik\.php|piwik\.js|js/container_[^/]*)$#i', '', $value);
     return rtrim($value, '/');
   }
