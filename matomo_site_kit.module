@@ -10,6 +10,7 @@ declare(strict_types=1);
 use Drupal\Core\Hook\Attribute\LegacyHook;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\language\ConfigurableLanguageInterface;
 use Drupal\matomo_site_kit\Hook\AnnotationHooks;
 use Drupal\matomo_site_kit\Hook\HelpHooks;
 use Drupal\matomo_site_kit\Hook\PageHooks;
@@ -130,9 +131,17 @@ function matomo_site_kit_views_post_render(ViewExecutable $view, mixed &$output)
 }
 
 /**
- * Implements hook_locale_translation_projects_alter().
+ * Implements hook_modules_installed().
  */
 #[LegacyHook]
-function matomo_site_kit_locale_translation_projects_alter(array &$projects): void {
-  \Drupal::service(TranslationHooks::class)->localeTranslationProjectsAlter($projects);
+function matomo_site_kit_modules_installed(array $modules, bool $is_syncing = FALSE): void {
+  \Drupal::service(TranslationHooks::class)->modulesInstalled($modules, $is_syncing);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert() for configurable_language.
+ */
+#[LegacyHook]
+function matomo_site_kit_configurable_language_insert(ConfigurableLanguageInterface $language): void {
+  \Drupal::service(TranslationHooks::class)->configurableLanguageInsert($language);
 }

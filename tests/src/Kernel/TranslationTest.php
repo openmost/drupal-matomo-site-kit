@@ -6,6 +6,7 @@ namespace Drupal\Tests\matomo_site_kit\Kernel;
 
 use Drupal\Component\Gettext\PoMemoryWriter;
 use Drupal\Component\Gettext\PoStreamReader;
+use Drupal\language\Entity\ConfigurableLanguage;
 use Drupal\matomo_site_kit\Hook\TranslationHooks;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -26,16 +27,14 @@ class TranslationTest extends MatomoSiteKitKernelTestBase {
    * Every language has the same strings, with their placeholders.
    */
   public function testTranslations(): void {
-    $projects = ['matomo_site_kit' => ['info' => []]];
-    $this->container->get('module_handler')->alter('locale_translation_projects', $projects);
-    $pattern = $projects['matomo_site_kit']['info']['interface translation server pattern'];
+    $hooks = $this->container->get(TranslationHooks::class);
 
     $sources = [];
     $languages = ['ar', 'de', 'es', 'fr', 'it', 'ja', 'nl', 'pl', 'pt-br', 'pt-pt', 'zh-hans', 'zh-hant'];
     foreach ($languages as $language) {
       $reader = new PoStreamReader();
       $reader->setLangcode($language);
-      $reader->setURI($this->root . '/' . strtr($pattern, ['%project' => 'matomo_site_kit', '%language' => $language]));
+      $reader->setURI($hooks->path($language));
       $reader->open();
       $writer = new PoMemoryWriter();
       $writer->writeItems($reader);
@@ -49,6 +48,27 @@ class TranslationTest extends MatomoSiteKitKernelTestBase {
       $this->assertNotEmpty($strings);
       $this->assertSame($sources['ar'], $strings, $language);
     }
+  }
+
+  /**
+   * The bundled files seed a new language and never replace a translation.
+   */
+  public function testSeed(): void {
+    $this->enableModules(['language', 'locale']);
+    $this->installSchema('locale', ['locales_source', 'locales_target', 'locales_location', 'locale_file']);
+    $this->installConfig(['language', 'locale']);
+
+    $projects = ['matomo_site_kit' => ['info' => []]];
+    $this->container->get('module_handler')->alter('locale_translation_projects', $projects);
+    $this->assertArrayNotHasKey('interface translation server pattern', $projects['matomo_site_kit']['info'], 'localize.drupal.org stays the source.');
+
+    ConfigurableLanguage::createFromLangcode('fr')->save();
+    $storage = $this->container->get('locale.storage');
+    $this->assertSame('URL de Matomo', $storage->findTranslation(['source' => 'Matomo URL', 'language' => 'fr'])->getString());
+
+    $storage->findTranslation(['source' => 'Matomo URL', 'language' => 'fr'])->setString('Adresse de Matomo')->save();
+    $this->container->get(TranslationHooks::class)->import(['fr']);
+    $this->assertSame('Adresse de Matomo', $storage->findTranslation(['source' => 'Matomo URL', 'language' => 'fr'])->getString());
   }
 
   /**

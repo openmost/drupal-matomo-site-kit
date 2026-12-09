@@ -100,7 +100,7 @@ services:
   Drupal\matomo_site_kit\Hook\HelpHooks: {}
 
   Drupal\matomo_site_kit\Hook\TranslationHooks:
-    arguments: ['@extension.list.module']
+    arguments: ['@extension.list.module', '@module_handler', '@cache_tags.invalidator', '@entity_type.manager', '%app.root%']
 
   Drupal\matomo_site_kit\Hook\RequirementsHooks:
     arguments:
