@@ -5,7 +5,17 @@ All notable changes to this module are listed here. The format follows
 [Semantic Versioning](https://semver.org/).
 
 
-## Unreleased
+## 1.0.0-beta4 - 2026-12-09
+
+### Changed
+
+- The bundled translations are a first seed: they are imported when the module
+  or a language is installed, without replacing existing strings, and Drupal
+  fetches the community translations from localize.drupal.org.
+- The Matomo script check follows no redirect, like every other call to Matomo.
+- The report header no longer turns off the render cache.
+- README: server-side tracking works best with PHP-FPM, and a hashed email is
+  pseudonymous, not anonymous, under the GDPR.
 
 ### Fixed
 
