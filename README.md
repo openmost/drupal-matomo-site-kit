@@ -102,6 +102,11 @@ those served by Varnish, a CDN or the cache of the browser: they never reach
 Drupal. If Matomo does not answer, nothing is sent for a minute, so that it does
 not slow the site down.
 
+The hit leaves once the page is sent. With PHP-FPM, the visitor never waits for
+it. With mod_php or another server API that cannot close the response early, the
+request stays open until Matomo answers, up to four seconds: prefer PHP-FPM for
+server-side tracking.
+
 Each option shows what it sends:
 
 ![Measurement options](docs/images/measurement.webp)
@@ -334,7 +339,8 @@ tags of your container need yourself.
   Drupal messages, which may repeat what the visitor typed.
 - User-provided data is off by default. It adds the SHA-256 hash of the email
   address of logged in users to the dataLayer, for Google Ads enhanced
-  conversions. It is still personal data: use it only with consent.
+  conversions. A hashed email is pseudonymous, not anonymous, so under the GDPR
+  it is still personal data: use it only with consent.
 - Without server-side tracking, logins, logouts, registrations and accepted
   forms are handed over to the next page with the `matomo_site_kit_events`
   cookie. It only holds the name of the event and of the form, and is deleted as
