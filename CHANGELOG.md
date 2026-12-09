@@ -5,6 +5,14 @@ All notable changes to this module are listed here. The format follows
 [Semantic Versioning](https://semver.org/).
 
 
+## 1.0.0-beta5 - 2026-12-09
+
+### Changed
+
+- The libraries carry the version of the module instead of the version of
+  Drupal core.
+
+
 ## 1.0.0-beta4 - 2026-12-09
 
 ### Changed
