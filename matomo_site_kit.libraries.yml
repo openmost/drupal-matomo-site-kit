@@ -1,19 +1,19 @@
 search:
-  version: VERSION
+  version: 1.0.0-beta5
   js:
     js/search.js: {}
   dependencies:
     - core/drupalSettings
 
 forms:
-  version: VERSION
+  version: 1.0.0-beta5
   js:
     js/forms.js: {}
   dependencies:
     - core/drupalSettings
 
 events:
-  version: VERSION
+  version: 1.0.0-beta5
   js:
     js/events.js: {}
   dependencies:
@@ -21,7 +21,7 @@ events:
     - core/drupalSettings
 
 consent:
-  version: VERSION
+  version: 1.0.0-beta5
   js:
     js/consent.js: {}
   dependencies:
@@ -29,14 +29,14 @@ consent:
     - core/drupalSettings
 
 contact:
-  version: VERSION
+  version: 1.0.0-beta5
   js:
     js/contact.js: {}
   dependencies:
     - core/drupalSettings
 
 messages:
-  version: VERSION
+  version: 1.0.0-beta5
   js:
     js/messages.js: {}
   dependencies:
@@ -45,7 +45,7 @@ messages:
     - core/once
 
 settings:
-  version: VERSION
+  version: 1.0.0-beta5
   js:
     js/settings.js: {}
   css:
@@ -59,7 +59,7 @@ settings:
     - core/once
 
 chart:
-  version: VERSION
+  version: 1.0.0-beta5
   js:
     js/chart.js: {}
   dependencies:
@@ -67,7 +67,7 @@ chart:
     - core/once
 
 report:
-  version: VERSION
+  version: 1.0.0-beta5
   css:
     component:
       css/report.css: {}

@@ -1,5 +1,5 @@
 commerce:
-  version: VERSION
+  version: 1.0.0-beta5
   js:
     js/commerce.js: {}
   dependencies:
