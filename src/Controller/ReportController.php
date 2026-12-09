@@ -73,12 +73,11 @@ class ReportController extends ControllerBase {
   protected function header(int $current, string $route_name, array $parameters = []): array {
     $matomo_url = $this->reportBuilder->matomoUrl($current);
     if (!$matomo_url) {
-      return ['#cache' => ['max-age' => 0]];
+      return [];
     }
 
     $header = [
       '#type' => 'container',
-      '#cache' => ['max-age' => 0],
       '#attributes' => ['class' => ['matomo-site-kit-header']],
     ];
     foreach (ReportBuilder::PERIODS as $days) {
