@@ -179,6 +179,20 @@ class AdministrationTest extends MatomoSiteKitKernelTestBase {
   }
 
   /**
+   * The script check never follows a redirect, like the API calls.
+   */
+  public function testFetchScriptRedirect(): void {
+    $connection = $this->container->get(MatomoConnection::class);
+
+    $this->matomo->append(new Response(302, ['Location' => 'https://elsewhere.example.com/matomo.js']));
+    $this->assertNull($connection->fetchScript('https://matomo.example.com/matomo.js'));
+    $this->assertCount(1, $this->matomoRequests);
+
+    $this->matomo->append(new Response(200, [], 'script'));
+    $this->assertSame('script', $connection->fetchScript('https://matomo.example.com/matomo.js'));
+  }
+
+  /**
    * The token can be deleted alone.
    */
   public function testDeleteToken(): void {

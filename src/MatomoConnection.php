@@ -81,7 +81,12 @@ class MatomoConnection {
    */
   public function fetchScript(string $url): ?string {
     try {
-      return (string) $this->httpClient->request('GET', $url, ['timeout' => 5, 'connect_timeout' => 3])->getBody();
+      $response = $this->httpClient->request('GET', $url, [
+        'timeout' => 5,
+        'connect_timeout' => 3,
+        'allow_redirects' => FALSE,
+      ]);
+      return $response->getStatusCode() === 200 ? (string) $response->getBody() : NULL;
     }
     catch (GuzzleException | \InvalidArgumentException) {
       return NULL;
