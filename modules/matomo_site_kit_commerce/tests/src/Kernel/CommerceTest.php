@@ -563,6 +563,31 @@ class CommerceTest extends MatomoSiteKitKernelTestBase {
   }
 
   /**
+   * With hybrid tracking, every order is sent, the full data with consent.
+   */
+  public function testServerOrdersHybrid(): void {
+    $this->container->get(MatomoConnection::class)->setToken('secret');
+    $this->config('matomo_site_kit_commerce.settings')->set('server', TRUE)->save();
+    $this->configure(['method' => 'classic', 'consent_mode' => 'hybrid']);
+    $this->matomo->append(...array_fill(0, 2, new MatomoResponse()));
+    $request = $this->container->get('request_stack')->getCurrentRequest();
+
+    $this->cart(1);
+    $this->page();
+    $this->runShutdownFunctions();
+    [$cart] = $this->matomoParameters();
+    $this->assertArrayNotHasKey('consent', $cart);
+
+    $this->matomoRequests = [];
+    $request->cookies->set('mtm_measurement_consent', '1796251156000');
+    $this->cart(1);
+    $this->page();
+    $this->runShutdownFunctions();
+    [$cart] = $this->matomoParameters();
+    $this->assertSame('1', $cart['consent']);
+  }
+
+  /**
    * Notes that a step of an order has been tracked.
    */
   protected function keyValueMark(OrderInterface $order, string $event): void {

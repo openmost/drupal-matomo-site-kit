@@ -530,6 +530,12 @@ msgstr "Najpopularniejsze strony"
 msgid "Track without cookies"
 msgstr "Pomiar bez plików cookie"
 
+msgid "Hybrid tracking: without consent, Matomo keeps less data, without the campaign name or the User ID. Needs Matomo Cloud or Matomo 6.1, with hybrid tracking turned on in the privacy settings of Matomo."
+msgstr "Pomiar hybrydowy: bez zgody Matomo przechowuje mniej danych, bez nazwy kampanii i User ID. Wymaga Matomo Cloud lub Matomo 6.1 z włączonym pomiarem hybrydowym w ustawieniach prywatności Matomo."
+
+msgid "Track, and wait for consent to collect all the data"
+msgstr "Pomiar i oczekiwanie na zgodę, aby zbierać wszystkie dane"
+
 msgid "Track without waiting for consent"
 msgstr "Pomiar bez czekania na zgodę"
 

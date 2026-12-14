@@ -5,6 +5,16 @@ All notable changes to this module are listed here. The format follows
 [Semantic Versioning](https://semver.org/).
 
 
+## Unreleased
+
+### Added
+
+- Hybrid tracking, a consent option of the classic tracking code: every visitor
+  is measured, and Matomo keeps all the data once the visitor consents. It
+  needs Matomo Cloud or Matomo 6.1. Orders sent from the server carry the
+  consent of the visitor.
+
+
 ## 1.0.0-beta5 - 2026-12-09
 
 ### Changed

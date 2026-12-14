@@ -60,8 +60,8 @@ class SnippetBuilder {
    *   Matomo site ID.
    * @param array $options
    *   Values from the settings and the page:
-   *   - consent_mode: none, require_consent, require_cookie_consent or
-   *     disable_cookies.
+   *   - consent_mode: none, require_consent, require_cookie_consent,
+   *     disable_cookies or hybrid.
    *   - do_not_track: whether to respect the setting of the browser.
    *   - domains: domains of the same site.
    *   - heartbeat: delay in seconds, 0 to disable.
@@ -78,6 +78,9 @@ class SnippetBuilder {
       'disable_cookies' => [['disableCookies']],
       default => [],
     };
+    // Matomo before 6.1 throws on a method it does not know, and the page
+    // view would be lost.
+    $hybrid = ($options['consent_mode'] ?? '') === 'hybrid' ? '_paq.push([function(){if(this.requireConsentForRestrictedData){this.requireConsentForRestrictedData();}}]);' : '';
     $commands[] = ['setTrackerUrl', $tracker_url];
     $commands[] = ['setSiteId', (string) $site_id];
     if (!empty($options['do_not_track'])) {
@@ -102,7 +105,7 @@ class SnippetBuilder {
         $view['price'] ?? FALSE,
       ];
     }
-    $js = 'var _paq=window._paq=window._paq||[];' . $this->commands($commands) . self::USER_MARKER;
+    $js = 'var _paq=window._paq=window._paq||[];' . $hybrid . $this->commands($commands) . self::USER_MARKER;
 
     $commands = ($options['page_view'] ?? TRUE) ? [['trackPageView']] : [];
     if ($error = $options['error'] ?? NULL) {

@@ -94,7 +94,7 @@ matomo_site_kit.settings:
       constraints:
         Choice:
           choices:
-            [none, require_consent, require_cookie_consent, disable_cookies]
+            [none, require_consent, require_cookie_consent, disable_cookies, hybrid]
     consent_service:
       type: string
       label: 'Choice of the cookie banner that applies to Matomo'

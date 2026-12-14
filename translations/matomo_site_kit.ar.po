@@ -530,6 +530,12 @@ msgstr "أهم الصفحات"
 msgid "Track without cookies"
 msgstr "التتبع دون ملفات تعريف ارتباط"
 
+msgid "Hybrid tracking: without consent, Matomo keeps less data, without the campaign name or the User ID. Needs Matomo Cloud or Matomo 6.1, with hybrid tracking turned on in the privacy settings of Matomo."
+msgstr "التتبع الهجين: دون موافقة، يحتفظ Matomo ببيانات أقل، دون اسم الحملة أو User ID. يتطلب Matomo Cloud أو Matomo 6.1، مع تفعيل التتبع الهجين في إعدادات الخصوصية في Matomo."
+
+msgid "Track, and wait for consent to collect all the data"
+msgstr "التتبع، وانتظار الموافقة لجمع كل البيانات"
+
 msgid "Track without waiting for consent"
 msgstr "التتبع دون انتظار الموافقة"
 

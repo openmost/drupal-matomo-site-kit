@@ -530,6 +530,12 @@ msgstr "热门页面"
 msgid "Track without cookies"
 msgstr "不使用 Cookie 跟踪"
 
+msgid "Hybrid tracking: without consent, Matomo keeps less data, without the campaign name or the User ID. Needs Matomo Cloud or Matomo 6.1, with hybrid tracking turned on in the privacy settings of Matomo."
+msgstr "混合跟踪：未获同意时，Matomo 保留的数据更少，不含活动名称和 User ID。需要 Matomo Cloud 或 Matomo 6.1，并在 Matomo 的隐私设置中启用混合跟踪。"
+
+msgid "Track, and wait for consent to collect all the data"
+msgstr "跟踪，并在收集全部数据前等待同意"
+
 msgid "Track without waiting for consent"
 msgstr "不等待同意即跟踪"
 

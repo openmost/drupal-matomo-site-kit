@@ -152,7 +152,21 @@ class ServerTracker {
     $this->send($request, [
       'url' => $request->getSchemeAndHttpHost() . $request->getBasePath() . $path,
       'urlref' => '',
-    ] + $parameters + $this->visitor($request) + array_filter(['cid' => $this->settings->usesServer() ? '' : $this->visitorId($request)]));
+    ] + $parameters + $this->visitor($request) + array_filter([
+      'cid' => $this->settings->usesServer() ? '' : $this->visitorId($request),
+      'consent' => $this->hasMeasurementConsent($request) ? 1 : 0,
+    ]));
+  }
+
+  /**
+   * Whether the visitor has consented to the data that hybrid tracking holds.
+   *
+   * The tracker of the browser keeps this cookie while consent lasts.
+   */
+  protected function hasMeasurementConsent(Request $request): bool {
+    return !$this->settings->usesTagManager() && !$this->settings->usesServer()
+      && $this->settings->get('consent_mode') === 'hybrid'
+      && $request->cookies->has('mtm_measurement_consent');
   }
 
   /**

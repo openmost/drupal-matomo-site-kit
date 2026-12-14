@@ -214,6 +214,11 @@ class PageHooks {
         'granted' => ['rememberCookieConsentGiven'],
         'denied' => ['forgetCookieConsentGiven'],
       ],
+      'hybrid' => $consent + [
+        'granted' => ['rememberConsentGiven'],
+        'denied' => ['forgetConsentGiven'],
+        'hybrid' => TRUE,
+      ],
       default => NULL,
     };
   }

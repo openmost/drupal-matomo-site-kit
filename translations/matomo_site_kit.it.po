@@ -530,6 +530,12 @@ msgstr "Pagine principali"
 msgid "Track without cookies"
 msgstr "Traccia senza cookie"
 
+msgid "Hybrid tracking: without consent, Matomo keeps less data, without the campaign name or the User ID. Needs Matomo Cloud or Matomo 6.1, with hybrid tracking turned on in the privacy settings of Matomo."
+msgstr "Tracciamento ibrido: senza consenso, Matomo conserva meno dati, senza il nome della campagna né lo User ID. Richiede Matomo Cloud o Matomo 6.1, con il tracciamento ibrido attivato nelle impostazioni sulla privacy di Matomo."
+
+msgid "Track, and wait for consent to collect all the data"
+msgstr "Traccia e attendi il consenso per raccogliere tutti i dati"
+
 msgid "Track without waiting for consent"
 msgstr "Traccia senza attendere il consenso"
 

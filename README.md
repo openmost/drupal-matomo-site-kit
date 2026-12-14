@@ -341,6 +341,12 @@ tags of your container need yourself.
   address of logged in users to the dataLayer, for Google Ads enhanced
   conversions. A hashed email is pseudonymous, not anonymous, so under the GDPR
   it is still personal data: use it only with consent.
+- Hybrid tracking, with the classic tracking code: every visitor is measured,
+  under the consent exemption of your Matomo privacy settings, and Matomo keeps
+  the campaign name, the User ID and the other restricted data only once the
+  visitor has consented in your cookie banner. It needs Matomo Cloud or Matomo
+  6.1, with the CNIL exemption and hybrid tracking turned on for the site in
+  Matomo. Older versions track as if consent was not needed.
 - Without server-side tracking, logins, logouts, registrations and accepted
   forms are handed over to the next page with the `matomo_site_kit_events`
   cookie. It only holds the name of the event and of the form, and is deleted as

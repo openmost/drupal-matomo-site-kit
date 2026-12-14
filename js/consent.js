@@ -9,7 +9,7 @@
     return;
   }
 
-  const { queue, service, granted, denied } = settings;
+  const { queue, service, granted, denied, hybrid } = settings;
   let previous;
   const update = (consent) => {
     // No choice has been made yet, or it is the same as before.
@@ -18,7 +18,19 @@
     }
     previous = consent;
     window[queue] = window[queue] || [];
-    window[queue].push(consent ? granted : denied);
+    const command = consent ? granted : denied;
+    if (!hybrid) {
+      window[queue].push(command);
+      return;
+    }
+    // Before Matomo 6.1, forgetConsentGiven() opts the visitor out.
+    window[queue].push([
+      function call() {
+        if (this.requireConsentForRestrictedData) {
+          this[command[0]](...command.slice(1));
+        }
+      },
+    ]);
   };
 
   const providers = {

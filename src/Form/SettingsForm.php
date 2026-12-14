@@ -405,11 +405,15 @@ class SettingsForm extends ConfigFormBase {
       '#options' => [
         'none' => $this->t('Track without waiting for consent'),
         'disable_cookies' => $this->t('Track without cookies'),
+        'hybrid' => $this->t('Track, and wait for consent to collect all the data'),
         'require_cookie_consent' => $this->t('Wait for consent to set cookies'),
         'require_consent' => $this->t('Wait for consent to track'),
       ],
       '#states' => ['visible' => $classic],
       '#config_target' => 'matomo_site_kit.settings:consent_mode',
+      'hybrid' => [
+        '#description' => $this->t('Hybrid tracking: without consent, Matomo keeps less data, without the campaign name or the User ID. Needs Matomo Cloud or Matomo 6.1, with hybrid tracking turned on in the privacy settings of Matomo.'),
+      ],
     ];
     $consent_services = $this->consentServices->options();
     $consent_auto = $consent_services[$this->consentServices->resolve(ConsentServices::AUTO, new CacheableMetadata())] ?? $this->t('not found');
@@ -439,6 +443,8 @@ class SettingsForm extends ConfigFormBase {
           $classic + [$consent_mode => ['value' => 'require_consent']],
           'or',
           $classic + [$consent_mode => ['value' => 'require_cookie_consent']],
+          'or',
+          $classic + [$consent_mode => ['value' => 'hybrid']],
         ],
       ],
       '#config_target' => 'matomo_site_kit.settings:consent_service',

@@ -269,6 +269,19 @@ class PageTrackingTest extends MatomoSiteKitKernelTestBase {
   }
 
   /**
+   * Hybrid tracking measures everyone and waits for consent for the full data.
+   */
+  public function testHybrid(): void {
+    $this->configure(['method' => 'classic', 'consent_mode' => 'hybrid']);
+    $snippet = $this->snippet('/user/register');
+
+    // Matomo before 6.1 throws on a method it does not know.
+    $this->assertStringContainsString('_paq.push([function(){if(this.requireConsentForRestrictedData){this.requireConsentForRestrictedData();}}]);_paq.push(["setTrackerUrl"', $snippet);
+    $this->assertStringNotContainsString('requireConsent"', $snippet);
+    $this->assertStringNotContainsString('requireCookieConsent', $snippet);
+  }
+
+  /**
    * Nothing is added while tracking is off or incomplete.
    *
    * @dataProvider inactiveProvider
@@ -444,6 +457,8 @@ class PageTrackingTest extends MatomoSiteKitKernelTestBase {
     $this->assertStringContainsString('"granted":["rememberConsentGiven"]', $consent());
     $this->configure(['method' => 'classic', 'consent_mode' => 'require_cookie_consent']);
     $this->assertStringContainsString('"denied":["forgetCookieConsentGiven"]', $consent());
+    $this->configure(['method' => 'classic', 'consent_mode' => 'hybrid']);
+    $this->assertStringContainsString('"granted":["rememberConsentGiven"],"denied":["forgetConsentGiven"],"hybrid":true', $consent());
     $this->configure(['method' => 'classic', 'consent_mode' => 'none']);
     $this->assertSame('null', $consent());
   }
