@@ -11,3 +11,5 @@ variables:
   OPT_IN_TEST_PREVIOUS_MAJOR: '1'
   OPT_IN_TEST_NEXT_MAJOR: '1'
   _CSPELL_IGNORE_PATHS: 'translations/*, .deprecation-ignore.txt'
+  # Core 11.5 and later read the ignore file from here.
+  DRUPAL_DEPRECATION_FILTER_CONFIG: '{"projectIgnoreFile":"$CI_PROJECT_DIR/.deprecation-ignore.txt"}'
