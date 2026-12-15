@@ -1,5 +1,6 @@
 accessibilite
 Acquia
+Adresse
 anonymization
 apiv
 busca
@@ -7,6 +8,7 @@ busqueda
 categ
 chatbot
 chatbots
+CNIL
 Colorbox
 confidentialite
 cookiesjsr

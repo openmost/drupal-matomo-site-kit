@@ -1,0 +1,17 @@
+# Deprecations of the contributed modules the tests install (Webform, Commerce,
+# Address), not of this module. Core's own list is appended to this one.
+# See https://www.drupal.org/node/3285162.
+%Using @[A-Za-z]+ annotation for plugin with ID [^ ]+ is deprecated%
+%^[a-z_]+_requirements without a \#\[LegacyRequirementsHook\] attribute is deprecated%
+%^[a-z_]+_module_implements_alter without a \#\[LegacyModuleImplementsAlter\] attribute is deprecated%
+%(Getting|Checking for) the original property is deprecated%
+%Database commit by letting a Transaction object go out of scope is deprecated%
+%views_field_default_views_data\(\) is deprecated%
+%The update to add a default table CSS class for view "[^"]+" is deprecated%
+%The "Drupal\\(webform|commerce_[a-z_]+|address)\\[^"]+" method will require a new "[^"]+" argument%
+%Do the same in (implementation|child class) "Drupal\\(webform|commerce_[a-z_]+|commerce|address)\\[^"]+" now%
+%Autoloading hooks in the file \(modules/contrib/[^)]+\) is deprecated%
+%Not supporting attribute discovery in Drupal\\(webform|commerce_[a-z_]+|address)\\[^ ]+ is deprecated%
+%DefaultHtmlRouteProvider::getEntityTypeIdKeyType\(\) is deprecated%
+# Core Search passes a non-cacheable object in SearchNode::prepareResults().
+%Calling Drupal\\Core\\Cache\\RefinableCacheableDependencyTrait::addCacheableDependency\(\) with an object that doesn't implement%
